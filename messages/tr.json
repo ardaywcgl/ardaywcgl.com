@@ -1,0 +1,153 @@
+{
+  "common": {
+    "name": "Yasir Arda Ayvacıoğlu",
+    "role": "Yazılım Mühendisliği Öğrencisi",
+    "tagline": "Yazılım mühendisliği öğrencisi. Gerçek problemler için backend ağırlıklı çözümler geliştiriyorum.",
+    "home": "Ana Sayfa",
+    "about": "Hakkımda",
+    "projects": "Projeler",
+    "notes": "Notlar",
+    "contact": "İletişim",
+    "viewProjects": "Projelerim",
+    "contactMe": "İletişim",
+    "readMore": "Devamını Oku",
+    "back": "Geri",
+    "all": "Tümü",
+    "backend": "Backend",
+    "fullstack": "Full Stack",
+    "school": "Okul",
+    "personal": "Kişisel",
+    "frontend": "Frontend",
+    "fullstack": "Full Stack",
+    "mobile": "Mobil",
+    "code": "Kod",
+    "demo": "Demo",
+    "learned": "Öğrendiklerim",
+    "problem": "Problem",
+    "solution": "Çözüm",
+    "outcome": "Sonuç",
+    "technologies": "Teknolojiler",
+    "sendMessage": "Mesaj Gönder",
+    "sending": "Gönderiliyor...",
+    "messageSent": "Mesaj başarıyla gönderildi! Yakında size dönüş yapacağım.",
+    "responseTime": "Yanıt Süresi",
+    "responseTimeDesc": "Genellikle 24-48 saat içinde yanıt veriyorum. Acil durumlar için LinkedIn üzerinden ulaşabilirsiniz.",
+    "goHome": "Ana Sayfaya Dön"
+  },
+  "home": {
+    "hero": {
+      "ctaProjects": "Projelerim",
+      "ctaContact": "İletişim"
+    },
+    "aboutPreview": {
+      "title": "Hakkımda",
+      "content": "Yazılım mühendisliği öğrencisiyim ve gerçek problemlere backend ağırlıklı çözümler geliştirmeye odaklanıyorum. Kod yazmayı, sistem tasarımını ve veritabanı yönetimini seviyorum. Her projede yeni bir şey öğreniyorum, ister dağıtık sistemleri anlamak olsun, ister API tasarımını optimize etmek veya veritabanı sorgularını iyileştirmek. Özellikle backend geliştirme ve karmaşık sistemlerin nasıl basit çözümlere dönüştürülebileceği konusuna ilgi duyuyorum.",
+      "readFullStory": "Hikayemin tamamını oku"
+    },
+    "featuredProjects": {
+      "title": "Öne Çıkan Projeler",
+      "subtitle": "Farklı alan ve teknolojilerdeki çalışmalarımın bir seçkisi.",
+      "viewAll": "Tüm Projeleri Gör"
+    },
+    "skills": {
+      "title": "Yetenekler ve Teknolojiler",
+      "subtitle": "Fikirleri hayata geçirmek için kullandığım araçlar ve teknolojiler.",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "database": "Veritabanı",
+      "tools": "Araçlar"
+    },
+    "cta": {
+      "title": "İletişime Geçelim",
+      "subtitle": "Yeni projeler, fikirler veya fırsatlar hakkında konuşmaya her zaman açığım. Bana ulaşmaktan çekinmeyin!"
+    }
+  },
+  "about": {
+    "title": "Hakkımda",
+    "subtitle": "Yazılım mühendisliğine giden yolculuğum ve beni ileriye götüren şeyler.",
+    "background": {
+      "title": "Arka Plan",
+      "content1": "Yazılım mühendisliğine olan ilgim lisede başladı. İlk Python kodumu yazdığımda, basit bir şey bile olsa bilgisayarın tam olarak istediğim şeyi yapması beni büyülemişti. O an anladım ki bu alan bana uygun. Üniversiteye başladıktan sonra, programlama derslerinde öğrendiklerimi projelerle pekiştirmeye başladım.",
+      "content2": "İlk başta frontend ile başladım—HTML, CSS ve JavaScript öğrenmek beni heyecanlandırıyordu. Ama bir projede backend API'si yazmam gerektiğinde, orada gerçek tutkumun olduğunu fark ettim. Sunucu tarafı mantığı, veritabanı tasarımı ve sistem mimarisi konularında çalışmak bana daha çok hitap ediyordu.",
+      "content3": "Backend geliştirme, problem çözme ve sistem tasarımı becerilerimi birleştirmeme olanak sağlıyor. Her yeni proje, performans optimizasyonu, ölçeklenebilirlik ve güvenlik gibi farklı bir açıdan öğrenme fırsatı sunuyor."
+    },
+    "whySoftware": {
+      "title": "Neden Yazılım Mühendisliği",
+      "content1": "Yazılım mühendisliği sadece kod yazmak değil—gerçek problemleri çözmek ve insanların hayatını kolaylaştıracak araçlar yaratmaktır. En iyi sistemler görünmezdir; o kadar sorunsuz çalışırlar ki kullanıcılar altındaki karmaşıklığı düşünmezler. İşte ben böyle şeyler inşa etmek istiyorum.",
+      "content2": "Backend geliştirmeyi seçtim çünkü sistemlerin nasıl çalıştığını anlamayı, verilerin nasıl yönetildiğini ve uygulamaların nasıl ölçeklendiğini öğrenmeyi seviyorum. Frontend'in görsel çekiciliği var, ama backend'de bir sistem tasarlayıp onu güvenli ve verimli hale getirmek benim için daha tatmin edici.",
+      "content3": "Üniversitede öğrendiğim teorik bilgileri pratik projelerle birleştirerek, hem akademik hem de gerçek dünya becerilerimi geliştiriyorum. Her hata, her debug süreci, her optimizasyon beni daha iyi bir mühendis yapıyor."
+    },
+    "howILearn": {
+      "title": "Nasıl Öğreniyorum ve Çalışıyorum",
+      "content1": "Yaparak öğreniyorum. Dokümantasyon okumak ve öğreticiler izlemek yardımcı oluyor, ama bir şeyi gerçekten anlamam için onu kendim inşa edip kaçınılmaz engellerle karşılaşmam gerekiyor. Hatalar yapmaktan korkmuyorum—ancak o şekilde neyin gerçekten işe yaradığını öğreniyorsunuz.",
+      "content2": "Yeni bir projeye başlarken, herhangi bir kod yazmadan önce problemi düşünmeye zaman ayırıyorum. Gerçekten neyi çözmeye çalışıyoruz? Bu kimin için? En basit şekilde nasıl çalıştırabiliriz? Sonra önce minimal bir versiyon oluşturuyorum, test ediyorum ve oradan iterasyon yapıyorum.",
+      "content3": "Temiz, okunabilir kod yazmayı değerli buluyorum. Kod yazılandan çok daha sık okunur, bu yüzden onu sürdürecek kişi için yazıyorum—gelecekteki ben bile olsa. Anlamlı değişken isimleri kullanıyorum, tek bir şeyi iyi yapan fonksiyonlar yazıyorum ve yalnızca kodun ifade edemediği bağlamı eklediğinde yorum bırakıyorum.",
+      "content4": "Tutarlılık ve disiplin benim için önemli. Her gün biraz ilerleme kaydetmek, haftalarca çalışmadan sonra büyük bir hamle yapmaktan daha değerli. Küçük, tutarlı adımlarla ilerleyerek hem öğrenme sürecini sürdürülebilir tutuyorum hem de sürekli ilerleme kaydediyorum."
+    },
+    "goals": {
+      "title": "Hedefler ve Vizyon",
+      "content1": "Kısa vadede, bilgisayar bilimi temellerinde güçlü bir temel ve gerçek uygulamalar inşa etme konusunda pratik deneyimle mezun olmak istiyorum. Sistem tasarımı, dağıtık sistemler ve ölçeklenebilir yazılım geliştirme konularına odaklanıyorum.",
+      "content2": "Uzun vadede, bir fark yaratan ürünler üzerinde çalışmak istiyorum. Belki geliştiricilerin daha üretken olmasına yardımcı olacak araçlar inşa etmek, veya sağlık veya eğitim alanındaki problemleri çözen uygulamalar geliştirmek. Dünyayı değiştirmem gerekmiyor, ama kodumun birinin hayatını biraz daha iyi hale getirmesini istiyorum.",
+      "content3": "Ayrıca kod ve tasarımın kesiştiği noktayla ilgileniyorum—karmaşık sistemleri nasıl basit ve sezgisel hale getirebiliriz. Harika yazılım sadece işlevsel değildir; kullanmak da keyiflidir. Bu, sadece özellikleri uygulamak değil, kullanıcı deneyimini dikkatlice düşünmeyi gerektirir.",
+      "content4": "En önemlisi, öğrenmeye devam etmek istiyorum. Bu alan hızla değişiyor ve bugünün en son teknolojisi yarının standardı oluyor. Endüstrinin nereye gittiğini görmek ve onunla birlikte büyümek için heyecanlıyım."
+    }
+  },
+  "projects": {
+    "title": "Projeler",
+    "subtitle": "Zaman içinde inşa ettiğim projelerin bir koleksiyonu. Her biri problem çözme, öğrenme ve büyüme hikayesi anlatıyor.",
+    "noProjects": "Bu kategoride proje bulunamadı. Yakında tekrar kontrol edin!",
+    "filter": {
+      "all": "Tümü",
+      "backend": "Backend",
+      "fullstack": "Full Stack",
+      "school": "Okul",
+      "personal": "Kişisel"
+    }
+  },
+  "notes": {
+    "title": "Notlar ve Blog",
+    "subtitle": "Çalışma notları, öğrenme özetleri ve ara sıra teknik yazılar. Yolculuğumu belgeliyorum ve öğrendiklerimi paylaşıyorum.",
+    "readTime": "okuma süresi",
+    "backToNotes": "Notlara Dön",
+    "notFound": "Bulunamadı"
+  },
+  "contact": {
+    "title": "İletişime Geçin",
+    "subtitle": "Yeni projeler, fikirler veya fırsatlar hakkında konuşmaya her zaman açığım. E-posta veya sosyal medya üzerinden bana ulaşmaktan çekinmeyin.",
+    "sendMessage": "Mesaj Gönder",
+    "connectWithMe": "Benimle Bağlantı Kur",
+    "name": "İsim",
+    "email": "E-posta",
+    "message": "Mesaj",
+    "namePlaceholder": "Adınız",
+    "emailPlaceholder": "e-posta@ornek.com",
+    "messagePlaceholder": "Mesajınız..."
+  },
+  "timeline": {
+    "title": "Zaman Çizelgesi"
+  },
+  "values": {
+    "title": "Değerlerim",
+    "subtitle": "İşime ve hayata yaklaşımımı yönlendiren ilkeler.",
+    "curiosity": {
+      "title": "Merak Önce",
+      "description": "En iyi çözümlerin doğru soruları sormaktan ve gerçekten şeylerin nasıl çalıştığını merak etmekten geldiğine inanıyorum."
+    },
+    "cleanCode": {
+      "title": "Temiz Kod",
+      "description": "Başkalarının okuyabileceği ve sürdürebileceği kod yazmak, kodun çalışması kadar önemlidir. Netlik ve basitliği önceliklendiriyorum."
+    },
+    "consistency": {
+      "title": "Tutarlılık",
+      "description": "Her gün biraz ilerleme, haftalarca çalışmadan sonra büyük bir hamle yapmaktan daha değerli. Disiplinli ve tutarlı bir yaklaşımı tercih ediyorum."
+    },
+    "learning": {
+      "title": "Sürekli Öğrenme",
+      "description": "Bu alan hızla değişiyor ve yeni teknolojiler ve yaklaşımlar öğrenmeye kararlıyım."
+    },
+    "authentic": {
+      "title": "Otantik İş",
+      "description": "Gerçek problemleri çözen veya anlamlı deneyimler yaratan projeler üzerinde çalışmak istiyorum."
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "common": {
+    "name": "Yasir Arda Ayvacıoğlu",
+    "role": "Software Engineering Student",
+    "tagline": "Software engineering student focused on backend-driven solutions for real-world problems.",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "notes": "Notes",
+    "contact": "Contact",
+    "viewProjects": "Projects",
+    "contactMe": "Contact",
+    "readMore": "Read More",
+    "back": "Back",
+    "all": "All",
+    "backend": "Backend",
+    "fullstack": "Full Stack",
+    "school": "School",
+    "personal": "Personal",
+    "frontend": "Frontend",
+    "fullstack": "Full Stack",
+    "mobile": "Mobile",
+    "code": "Code",
+    "demo": "Demo",
+    "learned": "What I Learned",
+    "problem": "Problem",
+    "solution": "Solution",
+    "outcome": "Outcome",
+    "technologies": "Technologies",
+    "sendMessage": "Send Message",
+    "sending": "Sending...",
+    "messageSent": "Message sent successfully! I'll get back to you soon.",
+    "responseTime": "Response Time",
+    "responseTimeDesc": "I typically respond within 24-48 hours. For urgent matters, feel free to reach out on LinkedIn.",
+    "goHome": "Go Home"
+  },
+  "home": {
+    "hero": {
+      "ctaProjects": "Projects",
+      "ctaContact": "Contact"
+    },
+    "aboutPreview": {
+      "title": "About Me",
+      "content": "I'm a software engineering student focused on building backend-driven solutions for real problems. I love coding, system design, and database management. Every project teaches me something new, whether it's understanding distributed systems, optimizing API design, or improving database queries. I'm particularly interested in backend development and how complex systems can be transformed into simple solutions.",
+      "readFullStory": "Read my full story"
+    },
+    "featuredProjects": {
+      "title": "Featured Projects",
+      "subtitle": "A selection of my work across different domains and technologies.",
+      "viewAll": "View All Projects"
+    },
+    "skills": {
+      "title": "Skills & Technologies",
+      "subtitle": "Tools and technologies I use to bring ideas to life.",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "database": "Database",
+      "tools": "Tools"
+    },
+    "cta": {
+      "title": "Let's Connect",
+      "subtitle": "I'm always open to discussing new projects, ideas, or opportunities. Feel free to reach out!"
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "My journey into software engineering and what drives me forward.",
+    "background": {
+      "title": "Background",
+      "content1": "My interest in software engineering began in high school. When I wrote my first Python code, even though it was simple, I was fascinated by how the computer did exactly what I wanted. At that moment, I knew this field was for me. After starting university, I began to reinforce what I learned in programming classes with projects.",
+      "content2": "Initially, I started with frontend—learning HTML, CSS, and JavaScript excited me. But when I had to write a backend API for a project, I realized that's where my real passion lies. Working on server-side logic, database design, and system architecture appealed to me more.",
+      "content3": "Backend development allows me to combine my problem-solving and system design skills. Each new project offers a learning opportunity from different angles like performance optimization, scalability, and security."
+    },
+    "whySoftware": {
+      "title": "Why Software Engineering",
+      "content1": "Software engineering isn't just about writing code—it's about solving real problems and creating tools that make people's lives easier. The best systems are invisible; they work so smoothly that users don't think about the complexity underneath. That's what I want to build.",
+      "content2": "I chose backend development because I love understanding how systems work, how data is managed, and how applications scale. Frontend has visual appeal, but designing a system in the backend and making it secure and efficient is more satisfying for me.",
+      "content3": "By combining the theoretical knowledge I learn at university with practical projects, I'm developing both academic and real-world skills. Every bug, every debugging process, every optimization makes me a better engineer."
+    },
+    "howILearn": {
+      "title": "How I Learn and Work",
+      "content1": "I learn by doing. Reading documentation and watching tutorials helps, but I don't truly understand something until I've built it myself and encountered the inevitable obstacles. I'm not afraid to make mistakes—that's how you learn what really works.",
+      "content2": "When starting a new project, I spend time thinking about the problem before writing any code. What are we really trying to solve? Who is this for? What's the simplest way to make it work? Then I build a minimal version first, test it, and iterate from there.",
+      "content3": "I value clean, readable code. Code is read far more often than it's written, so I write for the person who will maintain it next—even if that person is future me. I use meaningful variable names, write functions that do one thing well, and leave comments only when they add context that the code can't express.",
+      "content4": "Consistency and discipline are important to me. Making a little progress every day is more valuable than making a big move after weeks of work. By moving forward with small, consistent steps, I keep the learning process sustainable and continuously make progress."
+    },
+    "goals": {
+      "title": "Goals and Vision",
+      "content1": "In the short term, I want to graduate with a strong foundation in computer science fundamentals and practical experience building real applications. I'm focusing on system design, distributed systems, and scalable software development.",
+      "content2": "Long term, I want to work on products that make a difference. Maybe that's building tools that help developers be more productive, or applications that solve problems in healthcare or education. I don't need to change the world, but I want my code to make someone's life a little better.",
+      "content3": "I'm also interested in the intersection of code and design—how we can make complex systems feel simple and intuitive. Great software isn't just functional; it's also a joy to use. That requires thinking carefully about user experience, not just implementing features.",
+      "content4": "Most importantly, I want to keep learning. The field moves fast, and what's cutting-edge today will be standard tomorrow. I'm excited to see where the industry goes and to keep growing alongside it."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "A collection of projects I've built over time. Each one tells a story of problem-solving, learning, and growth.",
+    "noProjects": "No projects found in this category. Check back soon!",
+    "filter": {
+      "all": "All",
+      "backend": "Backend",
+      "fullstack": "Full Stack",
+      "school": "School",
+      "personal": "Personal"
+    }
+  },
+  "notes": {
+    "title": "Notes & Blog",
+    "subtitle": "Study notes, learning summaries, and occasional technical articles. Documenting my journey and sharing what I learn.",
+    "readTime": "read",
+    "backToNotes": "Back to Notes",
+    "notFound": "Not Found"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "I'm always open to discussing new projects, ideas, or opportunities. Feel free to reach out via email or social media.",
+    "sendMessage": "Send a Message",
+    "connectWithMe": "Connect With Me",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "your.email@example.com",
+    "messagePlaceholder": "Your message..."
+  },
+  "timeline": {
+    "title": "Timeline"
+  },
+  "values": {
+    "title": "My Values",
+    "subtitle": "The principles that guide how I approach my work and life.",
+    "curiosity": {
+      "title": "Curiosity First",
+      "description": "I believe the best solutions come from asking the right questions and being genuinely curious about how things work."
+    },
+    "cleanCode": {
+      "title": "Clean Code",
+      "description": "Writing code that others can read and maintain is as important as making it work. I prioritize clarity and simplicity."
+    },
+    "consistency": {
+      "title": "Consistency",
+      "description": "Making a little progress every day is more valuable than making a big move after weeks of work. I prefer a disciplined and consistent approach."
+    },
+    "learning": {
+      "title": "Continuous Learning",
+      "description": "The field changes fast, and I'm committed to learning new technologies and approaches."
+    },
+    "authentic": {
+      "title": "Authentic Work",
+      "description": "I want to work on projects that matter, whether that's solving real problems or creating meaningful experiences."
+    }
+  }
+}
