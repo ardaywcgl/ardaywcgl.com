@@ -1,4 +1,4 @@
-"use client";
+
 
 import { ExternalLink, Github } from "lucide-react";
 import { useLocale } from "next-intl";
@@ -44,76 +44,77 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   };
 
   return (
-    <article className="group relative overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 transition-all hover:shadow-lg hover:border-gray-300 dark:hover:border-gray-700">
-      <div className="flex items-start justify-between mb-3">
-        <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-          {name}
-        </h3>
-        <span className="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
-          {categoryLabels[project.category] || project.category}
-        </span>
-      </div>
-
-      <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
-        {description}
-      </p>
-
-      <div className="space-y-2 mb-4 text-sm text-gray-600 dark:text-gray-400">
-        <div>
-          <span className="font-medium text-gray-700 dark:text-gray-300">{t("common.problem")}: </span>
-          {problem}
-        </div>
-        <div>
-          <span className="font-medium text-gray-700 dark:text-gray-300">{t("common.solution")}: </span>
-          {solution}
-        </div>
-        <div>
-          <span className="font-medium text-gray-700 dark:text-gray-300">{t("common.outcome")}: </span>
-          {outcome}
-        </div>
-        {learned && (
-          <div>
-            <span className="font-medium text-gray-700 dark:text-gray-300">{t("common.learned")}: </span>
-            {learned}
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-wrap gap-2 mb-4">
-        {project.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="px-2 py-1 text-xs rounded bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-          >
-            {tech}
+    <article className="group relative flex flex-col h-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-all hover:shadow-md hover:border-primary/50">
+      <div className="p-6 flex flex-col h-full">
+        <div className="flex items-start justify-between mb-4">
+          <h3 className="text-xl font-semibold tracking-tight group-hover:text-primary transition-colors">
+            {name}
+          </h3>
+          <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-secondary text-secondary-foreground">
+            {categoryLabels[project.category] || project.category}
           </span>
-        ))}
-      </div>
+        </div>
 
-      <div className="flex items-center space-x-4 pt-4 border-t border-gray-200 dark:border-gray-800">
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center space-x-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
-          >
-            <Github className="h-4 w-4" />
-            <span>{t("common.code")}</span>
-          </a>
-        )}
-        {project.demoUrl && (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center space-x-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
-          >
-            <ExternalLink className="h-4 w-4" />
-            <span>{t("common.demo")}</span>
-          </a>
-        )}
+        <p className="text-muted-foreground mb-6 line-clamp-3 leading-relaxed">
+          {description}
+        </p>
+
+        <div className="space-y-3 mb-6 text-sm flex-grow">
+          <div>
+            <span className="font-semibold text-foreground">{t("common.problem")}: </span>
+            <span className="text-muted-foreground">{problem}</span>
+          </div>
+          <div>
+            <span className="font-semibold text-foreground">{t("common.solution")}: </span>
+            <span className="text-muted-foreground">{solution}</span>
+          </div>
+          {/* Detailed sections hidden on card preview for cleaner look, could add expand if needed */}
+        </div>
+
+        <div className="mt-auto">
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.technologies.slice(0, 4).map((tech) => (
+              <span
+                key={tech}
+                className="px-2 py-1 text-xs font-medium rounded-md bg-muted text-muted-foreground border border-border/50"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.technologies.length > 4 && (
+              <span className="px-2 py-1 text-xs font-medium rounded-md bg-muted text-muted-foreground border border-border/50">
+                +{project.technologies.length - 4}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center space-x-4 pt-4 border-t border-border">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Github className="h-4 w-4" />
+                <span>{t("common.code")}</span>
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+              >
+                <ExternalLink className="h-4 w-4" />
+                <span>{t("common.demo")}</span>
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </article>
   );
 }
+
