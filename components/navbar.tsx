@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Moon, Sun, Menu, X, Globe } from "lucide-react";
+import { Moon, Sun, Menu, X, Globe, Github, Youtube } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useTranslations, useLocale } from "next-intl";
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { locales } from "@/i18n";
 
 export default function Navbar() {
@@ -16,7 +17,6 @@ export default function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -33,154 +33,150 @@ export default function Navbar() {
   const switchLocale = (newLocale: string) => {
     const pathWithoutLocale = pathname.replace(`/${locale}`, "") || "/";
     router.push(`/${newLocale}${pathWithoutLocale}`);
-    setLangMenuOpen(false);
   };
 
-  const localeNames: Record<string, string> = {
-    tr: "TR",
-    en: "EN",
+  const isCurrentActive = (href: string) => {
+    if (href === `/${locale}`) {
+      return pathname === `/${locale}` || pathname === `/${locale}/`;
+    }
+    return pathname.startsWith(href);
   };
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+    <header className="fixed top-3 sm:top-5 inset-x-0 z-50 px-4 pointer-events-none">
+      <div className="max-w-4xl mx-auto flex items-center justify-between pointer-events-auto">
+        {/* Floating Pill Nav Dock */}
+        <nav className="w-full glass-pill rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between border border-border/80 dark:border-white/10 shadow-lg shadow-black/5 dark:shadow-black/30">
+          {/* Logo / Monogram */}
           <Link
             href={`/${locale}`}
-            className="text-xl font-semibold text-gray-900 dark:text-gray-100 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+            className="group flex items-center gap-2 pr-2 sm:pr-4 text-foreground font-bold tracking-tight text-sm sm:text-base hover:text-primary transition-colors"
           >
-            {t("common.name")}
+            <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-indigo-500 flex items-center justify-center text-white font-mono text-xs font-bold shadow-sm group-hover:scale-105 transition-transform">
+              YA
+            </span>
+            <span className="hidden sm:inline font-semibold">Yasir Arda</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  pathname === link.href
-                    ? "text-gray-900 dark:text-gray-100"
-                    : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            
-            {/* Language Switcher */}
-            <div className="relative">
-              <button
-                onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center space-x-1 p-2 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                aria-label="Change language"
-              >
-                <Globe className="h-5 w-5" />
-                <span className="text-sm font-medium">{localeNames[locale] || locale}</span>
-              </button>
-              {langMenuOpen && (
-                <div className="absolute right-0 mt-2 w-20 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-lg overflow-hidden">
-                  {locales.map((loc) => (
-                    <button
-                      key={loc}
-                      onClick={() => switchLocale(loc)}
-                      className={`w-full text-left px-4 py-2 text-sm transition-colors ${
-                        locale === loc
-                          ? "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100"
-                          : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800"
-                      }`}
-                    >
-                      {localeNames[loc]}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              aria-label="Toggle theme"
-            >
-              {mounted && theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
-            </button>
+          {/* Desktop Nav Links */}
+          <div className="hidden md:flex items-center space-x-1">
+            {navLinks.map((link) => {
+              const active = isCurrentActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors ${
+                    active
+                      ? "text-foreground font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {active && (
+                    <motion.div
+                      layoutId="active-pill"
+                      className="absolute inset-0 bg-secondary/80 dark:bg-white/10 rounded-full -z-10 shadow-sm"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Mobile menu button */}
-          <div className="flex md:hidden items-center space-x-2">
-            <button
-              onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className="p-2 rounded-md text-gray-600 dark:text-gray-400"
-              aria-label="Change language"
+          {/* Right Action Icons (Language, Socials, Theme, Mobile toggle) */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Quick GitHub Link */}
+            <a
+              href="https://github.com/ardaywcgl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary/70 dark:hover:bg-white/10 rounded-full transition-colors"
+              aria-label="GitHub Profile"
             >
-              <Globe className="h-5 w-5" />
+              <Github className="w-4 h-4" />
+            </a>
+
+            {/* Quick YouTube Link */}
+            <a
+              href="https://www.youtube.com/@yasirardaayvacioglu4547"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex p-1.5 text-muted-foreground hover:text-red-500 hover:bg-secondary/70 dark:hover:bg-white/10 rounded-full transition-colors"
+              aria-label="YouTube Channel"
+            >
+              <Youtube className="w-4 h-4" />
+            </a>
+
+            {/* Language Switcher Pill */}
+            <button
+              onClick={() => switchLocale(locale === "tr" ? "en" : "tr")}
+              className="px-2.5 py-1 text-xs font-mono font-semibold rounded-full bg-secondary/70 dark:bg-white/10 text-foreground hover:bg-secondary transition-colors"
+              aria-label="Switch Language"
+            >
+              {locale === "tr" ? "EN" : "TR"}
             </button>
-            {langMenuOpen && (
-              <div className="absolute top-16 right-4 w-20 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-lg overflow-hidden z-50">
-                {locales.map((loc) => (
-                  <button
-                    key={loc}
-                    onClick={() => switchLocale(loc)}
-                    className={`w-full text-left px-4 py-2 text-sm transition-colors ${
-                      locale === loc
-                        ? "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100"
-                        : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800"
-                    }`}
-                  >
-                    {localeNames[loc]}
-                  </button>
-                ))}
-              </div>
-            )}
+
+            {/* Theme Toggle */}
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-md text-gray-600 dark:text-gray-400"
+              className="p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary/70 dark:hover:bg-white/10 transition-colors"
               aria-label="Toggle theme"
             >
               {mounted && theme === "dark" ? (
-                <Sun className="h-5 w-5" />
+                <Sun className="w-4 h-4 text-amber-400" />
               ) : (
-                <Moon className="h-5 w-5" />
+                <Moon className="w-4 h-4" />
               )}
             </button>
+
+            {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-gray-600 dark:text-gray-400"
-              aria-label="Toggle menu"
+              className="md:hidden p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary/70 dark:hover:bg-white/10 transition-colors"
+              aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200 dark:border-gray-800">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-2 text-sm font-medium transition-colors ${
-                  pathname === link.href
-                    ? "text-gray-900 dark:text-gray-100"
-                    : "text-gray-600 dark:text-gray-400"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        )}
+        </nav>
       </div>
-    </nav>
+
+      {/* Mobile Menu Dropdown */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden mt-2 max-w-sm mx-auto glass-panel rounded-2xl p-4 border border-border/80 dark:border-white/10 shadow-2xl pointer-events-auto"
+          >
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => {
+                const active = isCurrentActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`px-4 py-2.5 text-sm font-medium rounded-xl transition-colors flex items-center justify-between ${
+                      active
+                        ? "bg-primary/10 text-primary font-semibold"
+                        : "text-foreground/80 hover:bg-secondary/60"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {active && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                  </Link>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
+

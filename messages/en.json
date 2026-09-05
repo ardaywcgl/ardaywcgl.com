@@ -1,27 +1,28 @@
 {
   "common": {
     "name": "Yasir Arda Ayvacıoğlu",
-    "role": "Software Engineering Student",
-    "tagline": "Software engineering student focused on backend-driven solutions for real-world problems.",
+    "role": "Software Engineering Student & Full Stack Developer",
+    "tagline": "Software Engineering student at Fırat University. Building high-performance full-stack web, AI, and systems-driven software.",
     "home": "Home",
     "about": "About",
     "projects": "Projects",
     "notes": "Notes",
     "contact": "Contact",
-    "viewProjects": "Projects",
-    "contactMe": "Contact",
+    "viewProjects": "Explore Projects",
+    "contactMe": "Get In Touch",
     "readMore": "Read More",
     "back": "Back",
     "all": "All",
-    "backend": "Backend",
+    "backend": "Backend & Systems",
     "fullstack": "Full Stack",
+    "aiml": "AI & ML",
+    "desktoptools": "Desktop & Tools",
     "school": "School",
     "personal": "Personal",
     "frontend": "Frontend",
-    "fullstack": "Full Stack",
     "mobile": "Mobile",
-    "code": "Code",
-    "demo": "Demo",
+    "code": "GitHub Repo",
+    "demo": "Live Demo",
     "learned": "What I Learned",
     "problem": "Problem",
     "solution": "Solution",
@@ -29,37 +30,46 @@
     "technologies": "Technologies",
     "sendMessage": "Send Message",
     "sending": "Sending...",
-    "messageSent": "Message sent successfully! I'll get back to you soon.",
-    "responseTime": "Response Time",
-    "responseTimeDesc": "I typically respond within 24-48 hours. For urgent matters, feel free to reach out on LinkedIn.",
-    "goHome": "Go Home"
+    "messageSent": "Message sent successfully! I'll get back to you shortly.",
+    "responseTime": "Average Response Time",
+    "responseTimeDesc": "I typically reply within 24 hours. Connect directly via LinkedIn or email.",
+    "goHome": "Back to Home",
+    "openToWork": "Open to Opportunities & Collaborations",
+    "copyEmail": "Copy Email",
+    "emailCopied": "Copied!",
+    "statsRepos": "28+ Open Source Repos",
+    "statsFocus": "Full-Stack & AI Systems",
+    "statsEducation": "Fırat University",
+    "details": "Details",
+    "closeDetails": "Close"
   },
   "home": {
     "hero": {
-      "ctaProjects": "Projects",
-      "ctaContact": "Contact"
+      "ctaProjects": "Explore Projects",
+      "ctaContact": "Get in Touch",
+      "terminalTitle": "yasirarda@portfolio: ~"
     },
     "aboutPreview": {
-      "title": "About Me",
-      "content": "I'm a software engineering student focused on building backend-driven solutions for real problems. I love coding, system design, and database management. Every project teaches me something new, whether it's understanding distributed systems, optimizing API design, or improving database queries. I'm particularly interested in backend development and how complex systems can be transformed into simple solutions.",
-      "readFullStory": "Read my full story"
+      "title": "About Me & Engineering Vision",
+      "content": "Software Engineering student at Fırat University. I thrive on translating complex requirements into robust, high-performance systems. From full-stack web applications to computer vision and desktop systems, I write clean, maintainable, and pragmatic code.",
+      "readFullStory": "Read full story"
     },
     "featuredProjects": {
       "title": "Featured Projects",
-      "subtitle": "A selection of my work across different domains and technologies.",
-      "viewAll": "View All Projects"
+      "subtitle": "A curated selection of my work across Full Stack, Artificial Intelligence, Computer Vision, and Systems Architecture.",
+      "viewAll": "Explore All Projects"
     },
     "skills": {
-      "title": "Skills & Technologies",
-      "subtitle": "Tools and technologies I use to bring ideas to life.",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "database": "Database",
-      "tools": "Tools"
+      "title": "Tech Stack & Proficiencies",
+      "subtitle": "Languages, frameworks, and modern developer tooling I leverage to build scalable digital products.",
+      "backend": "Backend & Systems",
+      "frontend": "Modern Web & UI",
+      "database": "Databases & Data",
+      "tools": "AI & Engineering Tools"
     },
     "cta": {
-      "title": "Let's Connect",
-      "subtitle": "I'm always open to discussing new projects, ideas, or opportunities. Feel free to reach out!"
+      "title": "Let's Build Something Great Together",
+      "subtitle": "Whether you have a project idea, internship opportunity, or want to discuss modern software architecture, feel free to reach out."
     }
   },
   "about": {
@@ -93,14 +103,18 @@
     }
   },
   "projects": {
-    "title": "Projects",
-    "subtitle": "A collection of projects I've built over time. Each one tells a story of problem-solving, learning, and growth.",
-    "noProjects": "No projects found in this category. Check back soon!",
+    "title": "Projects & Open Source Work",
+    "subtitle": "A curated collection of software projects compiled from my active GitHub repositories, academic coursework, and personal engineering endeavors.",
+    "noProjects": "No projects match your search criteria or selected category.",
+    "searchPlaceholder": "Search by project name or technology (e.g. React, C#, OpenCV, Python, Node)...",
+    "showing": "Showing:",
+    "projectCount": "projects",
     "filter": {
       "all": "All",
-      "backend": "Backend",
       "fullstack": "Full Stack",
-      "school": "School",
+      "aiml": "AI & ML",
+      "backend": "Backend & Systems",
+      "desktoptools": "Desktop & Tools",
       "personal": "Personal"
     }
   },

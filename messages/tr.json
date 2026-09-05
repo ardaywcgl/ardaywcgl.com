@@ -1,27 +1,28 @@
 {
   "common": {
     "name": "Yasir Arda Ayvacıoğlu",
-    "role": "Yazılım Mühendisliği Öğrencisi",
-    "tagline": "Yazılım mühendisliği öğrencisi. Gerçek problemler için backend ağırlıklı çözümler geliştiriyorum.",
+    "role": "Yazılım Mühendisliği Öğrencisi & Full Stack Geliştirici",
+    "tagline": "Fırat Üniversitesi Yazılım Mühendisliği öğrencisi. Full-stack web, yapay zeka ve sistem odaklı modern yazılım çözümleri geliştiriyorum.",
     "home": "Ana Sayfa",
     "about": "Hakkımda",
     "projects": "Projeler",
     "notes": "Notlar",
     "contact": "İletişim",
-    "viewProjects": "Projelerim",
-    "contactMe": "İletişim",
+    "viewProjects": "Projelerimi İncele",
+    "contactMe": "İletişime Geç",
     "readMore": "Devamını Oku",
     "back": "Geri",
     "all": "Tümü",
-    "backend": "Backend",
+    "backend": "Backend & Sistem",
     "fullstack": "Full Stack",
+    "aiml": "Yapay Zeka & ML",
+    "desktoptools": "Masaüstü & Araçlar",
     "school": "Okul",
     "personal": "Kişisel",
     "frontend": "Frontend",
-    "fullstack": "Full Stack",
     "mobile": "Mobil",
-    "code": "Kod",
-    "demo": "Demo",
+    "code": "GitHub Repo",
+    "demo": "Canlı Demo",
     "learned": "Öğrendiklerim",
     "problem": "Problem",
     "solution": "Çözüm",
@@ -29,37 +30,46 @@
     "technologies": "Teknolojiler",
     "sendMessage": "Mesaj Gönder",
     "sending": "Gönderiliyor...",
-    "messageSent": "Mesaj başarıyla gönderildi! Yakında size dönüş yapacağım.",
-    "responseTime": "Yanıt Süresi",
-    "responseTimeDesc": "Genellikle 24-48 saat içinde yanıt veriyorum. Acil durumlar için LinkedIn üzerinden ulaşabilirsiniz.",
-    "goHome": "Ana Sayfaya Dön"
+    "messageSent": "Mesaj başarıyla gönderildi! En kısa sürede size dönüş yapacağım.",
+    "responseTime": "Ortalama Yanıt Süresi",
+    "responseTimeDesc": "Genellikle 24 saat içinde yanıt veriyorum. Doğrudan bağlantı için LinkedIn veya e-posta üzerinden yazabilirsiniz.",
+    "goHome": "Ana Sayfaya Dön",
+    "openToWork": "Yeni Fırsatlara & İş Birliklerine Açık",
+    "copyEmail": "E-postayı Kopyala",
+    "emailCopied": "Kopyalandı!",
+    "statsRepos": "28+ Açık Kaynak Repo",
+    "statsFocus": "Full-Stack & AI Sistemleri",
+    "statsEducation": "Fırat Üniversitesi",
+    "details": "Detaylar",
+    "closeDetails": "Kapat"
   },
   "home": {
     "hero": {
-      "ctaProjects": "Projelerim",
-      "ctaContact": "İletişim"
+      "ctaProjects": "Projelerimi İncele",
+      "ctaContact": "İletişim Kur",
+      "terminalTitle": "yasirarda@portfolio: ~"
     },
     "aboutPreview": {
-      "title": "Hakkımda",
-      "content": "Yazılım mühendisliği öğrencisiyim ve gerçek problemlere backend ağırlıklı çözümler geliştirmeye odaklanıyorum. Kod yazmayı, sistem tasarımını ve veritabanı yönetimini seviyorum. Her projede yeni bir şey öğreniyorum, ister dağıtık sistemleri anlamak olsun, ister API tasarımını optimize etmek veya veritabanı sorgularını iyileştirmek. Özellikle backend geliştirme ve karmaşık sistemlerin nasıl basit çözümlere dönüştürülebileceği konusuna ilgi duyuyorum.",
+      "title": "Hakkımda & Mühendislik Vizyonum",
+      "content": "Fırat Üniversitesi Yazılım Mühendisliği öğrencisiyim. Karmaşık iş kurallarını sade ve performanslı sistemlere dönüştürmeyi; Full-Stack web mimarileri, yapay zeka/makine öğrenimi ve masaüstü sistem uygulamaları geliştirmeyi seviyorum. Gerçek hayat problemlerini pratik, güvenli ve sürdürülebilir kodla çözmeye odaklanıyorum.",
       "readFullStory": "Hikayemin tamamını oku"
     },
     "featuredProjects": {
       "title": "Öne Çıkan Projeler",
-      "subtitle": "Farklı alan ve teknolojilerdeki çalışmalarımın bir seçkisi.",
-      "viewAll": "Tüm Projeleri Gör"
+      "subtitle": "Full-Stack, Yapay Zeka, Bilgisayarlı Görü ve Sistem Mimarisi alanlarında geliştirdiğim seçkin çalışmalar.",
+      "viewAll": "Tüm Projeleri Keşfet"
     },
     "skills": {
-      "title": "Yetenekler ve Teknolojiler",
-      "subtitle": "Fikirleri hayata geçirmek için kullandığım araçlar ve teknolojiler.",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "database": "Veritabanı",
-      "tools": "Araçlar"
+      "title": "Teknoloji Yığını & Uzmanlıklar",
+      "subtitle": "Fikirleri yüksek performanslı dijital ürünlere dönüştürürken kullandığım diller, araçlar ve kütüphaneler.",
+      "backend": "Backend & Sistem",
+      "frontend": "Modern Web & UI",
+      "database": "Veritabanı & Veri",
+      "tools": "Yapay Zeka & Araçlar"
     },
     "cta": {
-      "title": "İletişime Geçelim",
-      "subtitle": "Yeni projeler, fikirler veya fırsatlar hakkında konuşmaya her zaman açığım. Bana ulaşmaktan çekinmeyin!"
+      "title": "Birlikte Harika Bir Şey İnşa Edelim",
+      "subtitle": "Yeni bir proje, staj, freelance fırsat veya teknik fikir teatisi için her zaman bir mesaj uzağınızdayım."
     }
   },
   "about": {
@@ -93,14 +103,18 @@
     }
   },
   "projects": {
-    "title": "Projeler",
-    "subtitle": "Zaman içinde inşa ettiğim projelerin bir koleksiyonu. Her biri problem çözme, öğrenme ve büyüme hikayesi anlatıyor.",
-    "noProjects": "Bu kategoride proje bulunamadı. Yakında tekrar kontrol edin!",
+    "title": "Projeler & Açık Kaynak Çalışmalarım",
+    "subtitle": "GitHub üzerindeki aktif depolarımdan, okul ve kişisel projelerimden derlediğim yazılım koleksiyonu.",
+    "noProjects": "Arama kriterine veya seçili kategoriye uygun proje bulunamadı.",
+    "searchPlaceholder": "Proje adı veya teknoloji ile ara (örn. React, C#, OpenCV, Python, Node)...",
+    "showing": "Gösterilen:",
+    "projectCount": "proje",
     "filter": {
       "all": "Tümü",
-      "backend": "Backend",
       "fullstack": "Full Stack",
-      "school": "Okul",
+      "aiml": "Yapay Zeka & ML",
+      "backend": "Backend & Sistem",
+      "desktoptools": "Masaüstü & Araçlar",
       "personal": "Kişisel"
     }
   },
