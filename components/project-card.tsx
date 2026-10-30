@@ -45,6 +45,22 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const locale = useLocale();
   const t = useTranslations();
   const [expanded, setExpanded] = useState(false);
+  const [rotate, setRotate] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - card.left;
+    const y = e.clientY - card.top;
+    const centerX = card.width / 2;
+    const centerY = card.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -9;
+    const rotateY = ((x - centerX) / centerX) * 9;
+    setRotate({ x: rotateX, y: rotateY });
+  };
+
+  const handleMouseLeave = () => {
+    setRotate({ x: 0, y: 0 });
+  };
 
   const isTR = locale === "tr";
   const name = isTR ? project.name.tr : project.name.en;
@@ -68,20 +84,34 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const lang = getLanguageDotColor(project.technologies);
 
   return (
-    <motion.article
-      layout
-      className="group relative flex flex-col h-full rounded-2xl border border-border/80 dark:border-white/10 bg-card/80 dark:bg-zinc-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 overflow-hidden"
+    <div
+      className="perspective-1000 h-full"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
     >
-      {/* Top Accent Line */}
-      <div className="h-1 w-full bg-gradient-to-r from-primary/30 via-indigo-500/50 to-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <motion.article
+        layout
+        animate={{
+          rotateX: rotate.x,
+          rotateY: rotate.y,
+        }}
+        transition={{ type: "spring", stiffness: 320, damping: 25 }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="group relative flex flex-col h-full rounded-2xl border border-border/80 dark:border-white/10 bg-card/80 dark:bg-zinc-900/60 backdrop-blur-xl shadow-sm hover:shadow-2xl hover:border-primary/50 dark:hover:border-primary/50 transition-colors duration-300 overflow-hidden"
+      >
+        {/* Top Accent Line */}
+        <div className="h-1 w-full bg-gradient-to-r from-primary/30 via-indigo-500/50 to-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-      <div className="p-6 sm:p-7 flex flex-col h-full">
-        {/* Header Badges */}
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <div className="flex items-center space-x-2">
-            <span className={`w-2.5 h-2.5 rounded-full ${lang.color} shadow-sm animate-pulse`} />
-            <span className="text-xs font-mono font-medium text-muted-foreground">{lang.name}</span>
-          </div>
+        <div
+          className="p-6 sm:p-7 flex flex-col h-full"
+          style={{ transform: "translateZ(20px)", transformStyle: "preserve-3d" }}
+        >
+          {/* Header Badges */}
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center space-x-2">
+              <span className={`w-2.5 h-2.5 rounded-full ${lang.color} shadow-sm animate-pulse`} />
+              <span className="text-xs font-mono font-medium text-muted-foreground">{lang.name}</span>
+            </div>
 
           <div className="flex items-center gap-1.5">
             {project.featured && (
@@ -215,6 +245,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
     </motion.article>
+  </div>
   );
 }
 

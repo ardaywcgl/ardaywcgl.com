@@ -109,6 +109,10 @@
     "searchPlaceholder": "Search by project name or technology (e.g. React, C#, OpenCV, Python, Node)...",
     "showing": "Showing:",
     "projectCount": "projects",
+    "resetFilters": "Reset Filters",
+    "noProjectsDesc": "Try a different search term or category.",
+    "showAll": "Show All Projects",
+    "reposAndSolutions": "Repositories & Solutions",
     "filter": {
       "all": "All",
       "fullstack": "Full Stack",

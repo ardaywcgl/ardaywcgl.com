@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Linkedin, Mail, Youtube, ArrowUpRight, Terminal, Heart } from "lucide-react";
+import { Github, Linkedin, Mail, Youtube, ArrowUpRight, Heart } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 
 export default function Footer() {

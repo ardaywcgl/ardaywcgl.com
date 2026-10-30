@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Moon, Sun, Menu, X, Globe, Github, Youtube } from "lucide-react";
+import { Moon, Sun, Menu, X, Github, Youtube } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useTranslations, useLocale } from "next-intl";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { locales } from "@/i18n";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -32,12 +31,16 @@ export default function Navbar() {
 
   const switchLocale = (newLocale: string) => {
     const pathWithoutLocale = pathname.replace(`/${locale}`, "") || "/";
-    router.push(`/${newLocale}${pathWithoutLocale}`);
+    router.push(`/${newLocale}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`);
   };
 
   const isCurrentActive = (href: string) => {
     if (href === `/${locale}`) {
-      return pathname === `/${locale}` || pathname === `/${locale}/`;
+      return (
+        pathname === `/${locale}` ||
+        pathname === `/${locale}/` ||
+        (locale === "tr" && (pathname === "/" || pathname === ""))
+      );
     }
     return pathname.startsWith(href);
   };

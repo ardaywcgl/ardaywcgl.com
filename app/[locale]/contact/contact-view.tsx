@@ -89,7 +89,7 @@ export default function ContactView() {
                                             {t("contact.sendMessage")}
                                         </h2>
                                         <p className="text-xs font-mono text-muted-foreground mt-1">
-                                            // direct_dispatch_form
+                                            {"// direct_dispatch_form"}
                                         </p>
                                     </div>
                                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -187,7 +187,7 @@ export default function ContactView() {
                                     {t("contact.connectWithMe")}
                                 </h2>
                                 <p className="text-xs font-mono text-muted-foreground mb-6">
-                                    // verified_social_profiles
+                                    {"// verified_social_profiles"}
                                 </p>
 
                                 <div className="space-y-3.5">

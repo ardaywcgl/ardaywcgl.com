@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 export const FadeIn = ({
     children,
@@ -32,7 +33,7 @@ export const FadeIn = ({
                 delay: delay,
                 ease: [0.21, 0.47, 0.32, 0.98],
             }}
-            className={`${className} ${fullWidth ? "w-full" : ""}`}
+            className={cn(className, fullWidth && "w-full")}
         >
             {children}
         </motion.div>

@@ -17,7 +17,8 @@ import {
   Layers,
 } from 'lucide-react';
 import ProjectCard from '@/components/project-card';
-import DeveloperTerminal from '@/components/developer-terminal';
+import LaptopReveal from '@/components/ui/laptop-reveal';
+import FloatingCodeSpace from '@/components/ui/floating-code-space';
 import { projects } from '@/lib/projects';
 import { getTranslations } from 'next-intl/server';
 import { FadeIn } from '@/components/ui/fade-in';
@@ -93,6 +94,9 @@ export default function Home({ params }: { params: { locale: string } }) {
 
       {/* HERO SECTION */}
       <section className="relative px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-28 overflow-hidden">
+        {/* Floating 3D Code Snippets in Background */}
+        <FloatingCodeSpace />
+
         {/* Ambient Top Glow Orbs */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-primary/15 via-indigo-500/15 to-cyan-500/10 blur-3xl rounded-full pointer-events-none -z-10" />
 
@@ -191,12 +195,8 @@ export default function Home({ params }: { params: { locale: string } }) {
             </FadeIn>
           </div>
 
-          {/* Interactive Developer Code Window */}
-          <FadeIn delay={0.5} direction="up">
-            <div className="max-w-4xl mx-auto">
-              <DeveloperTerminal />
-            </div>
-          </FadeIn>
+          {/* Scroll-Driven 3D Workstation Reveal */}
+          <LaptopReveal />
         </div>
       </section>
 

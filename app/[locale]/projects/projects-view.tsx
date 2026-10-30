@@ -2,9 +2,9 @@
 
 import { useState, useMemo } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { Search, X, FolderGit2, Sparkles } from "lucide-react";
+import { Search, X, FolderGit2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import ProjectCard, { Project } from "@/components/project-card";
+import ProjectCard from "@/components/project-card";
 import { projects } from "@/lib/projects";
 import { FadeIn } from "@/components/ui/fade-in";
 
@@ -70,7 +70,7 @@ export default function ProjectsPage() {
           <FadeIn direction="down">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-4">
               <FolderGit2 className="w-3.5 h-3.5" />
-              <span>{projects.length} Repositories & Solutions</span>
+              <span>{projects.length} {t("projects.reposAndSolutions")}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight mb-4">
               {t("projects.title")}
@@ -164,7 +164,7 @@ export default function ProjectsPage() {
                 }}
                 className="text-primary hover:underline"
               >
-                Reset Filters
+                {t("projects.resetFilters")}
               </button>
             )}
           </div>
@@ -182,7 +182,7 @@ export default function ProjectsPage() {
                 {t("projects.noProjects")}
               </p>
               <p className="text-xs text-muted-foreground mb-6">
-                Farklı bir arama terimi veya kategori deneyin.
+                {t("projects.noProjectsDesc")}
               </p>
               <button
                 onClick={() => {
@@ -191,7 +191,7 @@ export default function ProjectsPage() {
                 }}
                 className="px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
               >
-                Tüm Projeleri Göster
+                {t("projects.showAll")}
               </button>
             </motion.div>
           ) : (

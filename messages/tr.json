@@ -109,6 +109,10 @@
     "searchPlaceholder": "Proje adı veya teknoloji ile ara (örn. React, C#, OpenCV, Python, Node)...",
     "showing": "Gösterilen:",
     "projectCount": "proje",
+    "resetFilters": "Filtreleri Sıfırla",
+    "noProjectsDesc": "Farklı bir arama terimi veya kategori deneyin.",
+    "showAll": "Tüm Projeleri Göster",
+    "reposAndSolutions": "Açık Kaynak Çözüm & Depo",
     "filter": {
       "all": "Tümü",
       "fullstack": "Full Stack",
