@@ -34,12 +34,11 @@ export const engineer: SoftwareEngineer = {
 
   const jsonSnippet = `{
   "github": "https://github.com/ardaywcgl",
-  "totalRepositories": 28,
+  "publicRepositories": 11,
   "featuredProjects": [
     "BudgetTracker",
     "smartparkingmlsystem",
     "istanbultransportationassistant",
-    "JaRv-s",
     "allgaming",
     "LlmChatbot"
   ],
@@ -51,7 +50,7 @@ export const engineer: SoftwareEngineer = {
 yasirarda
 
 $ curl -s https://api.github.com/users/ardaywcgl | jq '.public_repos'
-28 repositories
+11
 
 $ git status
 On branch main

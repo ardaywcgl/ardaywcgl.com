@@ -27,7 +27,7 @@ const timeline = [
   {
     year: "2024",
     title: { tr: "Yapay Zeka, Bilgisayarlı Görü & Full Stack", en: "AI, Computer Vision & Full-Stack" },
-    description: { tr: "OpenCV ile yüz tanıma, Python makine öğrenimi modelleri (Smart Parking ML) ve Node/Express RESTful servisleri geliştirdim.", en: "Constructed OpenCV face recognition systems, machine learning parking detection models, and Node/Express RESTful APIs." },
+    description: { tr: "OpenCV ile yüz tespiti, Python makine öğrenimi modelleri (Smart Parking ML) ve Node/Express RESTful servisleri geliştirdim.", en: "Constructed OpenCV face detection apps, machine learning parking prediction models, and Node/Express RESTful APIs." },
   },
   {
     year: "2025 - 2026",
