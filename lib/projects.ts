@@ -117,7 +117,6 @@ export const projects: Project[] = [
       en: "Built a responsive and extensible voice assistant with real-time feedback and modular intent handling.",
     },
     technologies: ["JavaScript", "Web Speech API", "AI Automation", "Event-Driven", "CSS3"],
-    githubUrl: "https://github.com/ardaywcgl/JaRv-s",
     category: "AI & ML",
     featured: true,
     learned: {
@@ -241,7 +240,6 @@ export const projects: Project[] = [
       en: "Produced an educational cybersecurity application clarifying signature-based malware detection.",
     },
     technologies: ["C#", ".NET", "Cryptography", "File System Security", "Hashing"],
-    githubUrl: "https://github.com/ardaywcgl/virus-antivirus",
     category: "Backend",
     featured: false,
     learned: {
@@ -272,7 +270,6 @@ export const projects: Project[] = [
       en: "Created an efficient desktop utility for experimenting with visual convolution mathematics.",
     },
     technologies: ["C#", ".NET", "Matrix Mathematics", "Image Filters", "Machine Learning Prep"],
-    githubUrl: "https://github.com/ardaywcgl/MLmathimageprocess",
     category: "AI & ML",
     featured: false,
     learned: {
@@ -334,7 +331,6 @@ export const projects: Project[] = [
       en: "Delivered a lightweight, highly responsive desktop translation companion.",
     },
     technologies: ["C#", ".NET", "Async HTTP", "REST APIs", "JSON"],
-    githubUrl: "https://github.com/ardaywcgl/multipletranslate",
     category: "Desktop & Tools",
     featured: false,
     learned: {
@@ -365,7 +361,6 @@ export const projects: Project[] = [
       en: "Produced a battle-tested logging component integrated across multiple internal projects.",
     },
     technologies: ["C#", ".NET", "Logging", "File I/O", "Concurrency", "Design Patterns"],
-    githubUrl: "https://github.com/ardaywcgl/Logger",
     category: "Backend",
     featured: false,
     learned: {
@@ -397,7 +392,7 @@ export const projects: Project[] = [
     },
     technologies: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion", "i18n", "SEO"],
     githubUrl: "https://github.com/ardaywcgl/ardaywcgl.com",
-    demoUrl: "https://ardaywcgl.com",
+    demoUrl: "https://ardayvcglcom.vercel.app",
     category: "Full Stack",
     featured: true,
     learned: {
