@@ -1,15 +1,17 @@
-import Footer from '@/components/footer';
-import Navbar from '@/components/navbar';
-import { ThemeProvider } from '@/components/theme-provider';
+import { unstable_setRequestLocale } from 'next-intl/server';
+import { SiteHeader } from '@/components/site-header';
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+interface Props {
+  children: React.ReactNode;
+  params: { locale: string };
+}
+
+export default function SiteLayout({ children, params: { locale } }: Props) {
+  unstable_setRequestLocale(locale);
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      <div className="flex min-h-screen flex-col">
-        <Navbar />
-        <main className="flex-1 pt-16 sm:pt-20">{children}</main>
-        <Footer />
-      </div>
-    </ThemeProvider>
+    <div className="mx-auto max-w-[65ch] px-5 pb-24 pt-5 text-lg leading-relaxed">
+      <SiteHeader />
+      <main>{children}</main>
+    </div>
   );
 }
