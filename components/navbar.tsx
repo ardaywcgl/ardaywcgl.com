@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link, usePathname, useRouter } from "@/lib/navigation";
 import { Moon, Sun, Menu, X, Github, Youtube } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useTranslations, useLocale } from "next-intl";
@@ -22,27 +21,19 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: `/${locale}`, label: t("common.home") },
-    { href: `/${locale}/about`, label: t("common.about") },
-    { href: `/${locale}/projects`, label: t("common.projects") },
-    { href: `/${locale}/notes`, label: t("common.notes") },
-    { href: `/${locale}/contact`, label: t("common.contact") },
+    { href: "/", label: t("common.home") },
+    { href: "/about", label: t("common.about") },
+    { href: "/projects", label: t("common.projects") },
+    { href: "/notes", label: t("common.notes") },
+    { href: "/contact", label: t("common.contact") },
   ];
 
-  const switchLocale = (newLocale: string) => {
-    const pathWithoutLocale = pathname.replace(`/${locale}`, "") || "/";
-    router.push(`/${newLocale}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`);
+  const switchLocale = (newLocale: "tr" | "en") => {
+    router.push(pathname, { locale: newLocale });
   };
 
   const isCurrentActive = (href: string) => {
-    if (href === `/${locale}`) {
-      return (
-        pathname === `/${locale}` ||
-        pathname === `/${locale}/` ||
-        (locale === "tr" && (pathname === "/" || pathname === ""))
-      );
-    }
-    return pathname.startsWith(href);
+    return href === "/" ? pathname === "/" : pathname.startsWith(href);
   };
 
   return (
@@ -52,7 +43,7 @@ export default function Navbar() {
         <nav className="w-full glass-pill rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between border border-border/80 dark:border-white/10 shadow-lg shadow-black/5 dark:shadow-black/30">
           {/* Logo / Monogram */}
           <Link
-            href={`/${locale}`}
+            href="/"
             className="group flex items-center gap-2 pr-2 sm:pr-4 text-foreground font-bold tracking-tight text-sm sm:text-base hover:text-primary transition-colors"
           >
             <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-indigo-500 flex items-center justify-center text-white font-mono text-xs font-bold shadow-sm group-hover:scale-105 transition-transform">

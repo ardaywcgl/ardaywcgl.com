@@ -29,8 +29,6 @@
     "outcome": "Outcome",
     "technologies": "Technologies",
     "sendMessage": "Send Message",
-    "sending": "Sending...",
-    "messageSent": "Message sent successfully! I'll get back to you shortly.",
     "responseTime": "Average Response Time",
     "responseTimeDesc": "I typically reply within 24 hours. Connect directly via LinkedIn or email.",
     "goHome": "Back to Home",
@@ -41,7 +39,8 @@
     "statsFocus": "Full-Stack & AI Systems",
     "statsEducation": "Fırat University",
     "details": "Details",
-    "closeDetails": "Close"
+    "closeDetails": "Close",
+    "privateRepo": "Private repo"
   },
   "home": {
     "hero": {
@@ -106,13 +105,13 @@
     "title": "Projects & Open Source Work",
     "subtitle": "A curated collection of software projects compiled from my active GitHub repositories, academic coursework, and personal engineering endeavors.",
     "noProjects": "No projects match your search criteria or selected category.",
-    "searchPlaceholder": "Search by project name or technology (e.g. React, C#, OpenCV, Python, Node)...",
+    "searchPlaceholder": "Search projects or tech...",
     "showing": "Showing:",
     "projectCount": "projects",
     "resetFilters": "Reset Filters",
     "noProjectsDesc": "Try a different search term or category.",
     "showAll": "Show All Projects",
-    "reposAndSolutions": "Repositories & Solutions",
+    "reposAndSolutions": "Projects",
     "filter": {
       "all": "All",
       "fullstack": "Full Stack",
@@ -139,7 +138,10 @@
     "message": "Message",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "your.email@example.com",
-    "messagePlaceholder": "Your message..."
+    "messagePlaceholder": "Your message...",
+    "mailSubject": "Message from portfolio site",
+    "openMail": "Send by Email",
+    "mailOpened": "Your email app should open with your message; send it from there. If it did not open, copy the address listed on this page."
   },
   "timeline": {
     "title": "Timeline"

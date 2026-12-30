@@ -12,8 +12,7 @@ export default function ContactView() {
         email: "",
         message: "",
     });
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(null);
+    const [mailOpened, setMailOpened] = useState(false);
     const [copiedEmail, setCopiedEmail] = useState(false);
 
     const emailAddress = "yasirardaayvacioglu@gmail.com";
@@ -24,21 +23,14 @@ export default function ContactView() {
         setTimeout(() => setCopiedEmail(false), 2500);
     };
 
-    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setIsSubmitting(true);
-        setSubmitStatus(null);
 
-        // Simulate form submission
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-
-        setFormData({ name: "", email: "", message: "" });
-        setIsSubmitting(false);
-        setSubmitStatus("success");
-
-        setTimeout(() => {
-            setSubmitStatus(null);
-        }, 5000);
+        // Sunucu tarafı yok: mesaj ziyaretçinin kendi e-posta uygulamasında hazırlanır.
+        const subject = encodeURIComponent(`${t("contact.mailSubject")} - ${formData.name}`);
+        const body = encodeURIComponent(`${formData.message}\n\n${formData.name}\n${formData.email}`);
+        window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+        setMailOpened(true);
     };
 
     const handleChange = (
@@ -153,28 +145,21 @@ export default function ContactView() {
                                         />
                                     </div>
 
-                                    {submitStatus === "success" && (
-                                        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                                    {mailOpened && (
+                                        <div role="status" className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400">
                                             <CheckCircle2 className="h-5 w-5 shrink-0" />
                                             <p className="text-sm font-medium">
-                                                {t("common.messageSent")}
+                                                {t("contact.mailOpened")}
                                             </p>
                                         </div>
                                     )}
 
                                     <button
                                         type="submit"
-                                        disabled={isSubmitting}
                                         className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold rounded-xl text-primary-foreground bg-primary hover:bg-primary/90 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-0.5 active:translate-y-0"
                                     >
-                                        {isSubmitting ? (
-                                            t("common.sending")
-                                        ) : (
-                                            <>
-                                                <span>{t("common.sendMessage")}</span>
-                                                <Send className="h-4 w-4" />
-                                            </>
-                                        )}
+                                        <span>{t("contact.openMail")}</span>
+                                        <Send className="h-4 w-4" />
                                     </button>
                                 </form>
                             </div>

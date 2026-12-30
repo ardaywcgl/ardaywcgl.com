@@ -1,4 +1,5 @@
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { pageAlternates } from '@/lib/site';
 import { GraduationCap, Code, Target, Heart, Lightbulb, Users, Calendar } from 'lucide-react';
 import { FadeIn } from '@/components/ui/fade-in';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
@@ -69,6 +70,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title: t('about.title'),
     description: t('about.subtitle'),
+    alternates: pageAlternates(locale, '/about'),
   };
 }
 

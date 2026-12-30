@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getRequestConfig } from 'next-intl/server';
+import { routing } from './lib/routing';
 
-export const locales = ['tr', 'en'] as const;
-export const defaultLocale = 'tr' as const;
+export const { locales, defaultLocale } = routing;
 
 export type Locale = (typeof locales)[number];
 

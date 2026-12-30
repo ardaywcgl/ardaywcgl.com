@@ -20,18 +20,12 @@ import ProjectCard from '@/components/project-card';
 import LaptopReveal from '@/components/ui/laptop-reveal';
 import FloatingCodeSpace from '@/components/ui/floating-code-space';
 import { projects } from '@/lib/projects';
-import { getTranslations } from 'next-intl/server';
+import { SITE_URL, pageAlternates } from '@/lib/site';
 import { FadeIn } from '@/components/ui/fade-in';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
-  const t = await getTranslations({ locale });
-
-  return {
-    alternates: {
-      canonical: `https://yasirayvacioglu.com/${locale}`,
-    },
-  };
+  return { alternates: pageAlternates(locale) };
 }
 
 export default function Home({ params }: { params: { locale: string } }) {
@@ -43,8 +37,8 @@ export default function Home({ params }: { params: { locale: string } }) {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Yasir Arda Ayvacıoğlu',
-    url: 'https://yasirayvacioglu.com',
-    image: 'https://yasirayvacioglu.com/og-image.jpg',
+    url: SITE_URL,
+    image: `${SITE_URL}/og-image.jpg`,
     sameAs: [
       'https://www.github.com/ardaywcgl',
       'https://www.linkedin.com/in/yasir-arda-ayvacioglu-7430a328b/',

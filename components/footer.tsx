@@ -38,7 +38,7 @@ export default function Footer() {
 
           {/* Quick Navigation */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+            <h4 lang="en" className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
               Navigation
             </h4>
             <ul className="space-y-2 text-sm">
@@ -79,7 +79,7 @@ export default function Footer() {
 
           {/* Social & Presence */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+            <h4 lang="en" className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
               Connect & Socials
             </h4>
             <div className="flex flex-col space-y-2 text-sm">
@@ -127,7 +127,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border/60 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>© {currentYear} {t("common.name")}. Built with Next.js 14, Tailwind & TypeScript.</p>
+          <p suppressHydrationWarning>© {currentYear} {t("common.name")}. Built with Next.js 14, Tailwind & TypeScript.</p>
           <div className="flex items-center gap-4 font-mono">
             <span>Türkiye (UTC+3)</span>
             <span>•</span>

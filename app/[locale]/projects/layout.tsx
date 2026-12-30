@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
+import { pageAlternates } from '@/lib/site';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale });
@@ -7,6 +8,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title: t('projects.title'),
     description: t('projects.subtitle'),
+    alternates: pageAlternates(locale, '/projects'),
   };
 }
 

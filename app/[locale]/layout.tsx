@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales } from '@/i18n';
+import { SITE_URL, localizedUrl } from '@/lib/site';
 import { Inter } from 'next/font/google';
 import '../globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -38,7 +39,7 @@ export async function generateMetadata({ params: { locale } }: Props) {
   };
 
   return {
-    metadataBase: new URL('https://yasirayvacioglu.com'),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: `${messages.common.name} | ${messages.common.role}`,
       template: `%s | ${messages.common.name}`,
@@ -52,7 +53,7 @@ export async function generateMetadata({ params: { locale } }: Props) {
     openGraph: {
       type: 'website',
       locale: locale === 'tr' ? 'tr_TR' : 'en_US',
-      url: 'https://yasirayvacioglu.com',
+      url: localizedUrl(locale),
       siteName: 'Yasir Arda Ayvacıoğlu',
       title: `${messages.common.name} | ${messages.common.role}`,
       description: messages.common.tagline,
@@ -80,13 +81,6 @@ export async function generateMetadata({ params: { locale } }: Props) {
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
-      },
-    },
-    alternates: {
-      canonical: `https://yasirayvacioglu.com/${locale}`,
-      languages: {
-        'en': 'https://yasirayvacioglu.com/en',
-        'tr': 'https://yasirayvacioglu.com/tr',
       },
     },
   };

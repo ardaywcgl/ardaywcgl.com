@@ -2,6 +2,7 @@ import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { posts } from '@/lib/blog-data';
+import { localizedUrl, pageAlternates } from '@/lib/site';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
   const t = await getTranslations({ locale });
@@ -9,9 +10,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title: t('notes.title'),
     description: t('notes.subtitle'),
-    alternates: {
-      canonical: `https://yasirayvacioglu.com/${locale}/notes`,
-    },
+    alternates: pageAlternates(locale, '/notes'),
   };
 }
 
@@ -34,7 +33,7 @@ export default async function NotesPage({ params: { locale } }: { params: { loca
         '@type': 'Person',
         name: 'Yasir Arda Ayvacıoğlu',
       },
-      url: `https://yasirayvacioglu.com/${locale}/notes/${post.slug}`,
+      url: localizedUrl(locale, `/notes/${post.slug}`),
     })),
   };
 
@@ -77,6 +76,7 @@ export default async function NotesPage({ params: { locale } }: { params: { loca
                           year: 'numeric',
                           month: 'long',
                           day: 'numeric',
+                          timeZone: 'UTC',
                         })}
                       </time>
                     </div>

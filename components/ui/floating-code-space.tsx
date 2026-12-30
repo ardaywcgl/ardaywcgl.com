@@ -20,8 +20,8 @@ const snippets: FloatingSnippet[] = [
     id: 1,
     text: "public async Task<Result> ExecuteAsync()",
     lang: "C# / .NET",
-    top: "12%",
-    left: "6%",
+    top: "3%",
+    left: "3%",
     delay: 0,
     duration: 8,
     rotateZ: -6,
@@ -100,14 +100,14 @@ export default function FloatingCodeSpace() {
   }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden perspective-1500 -z-5">
+    <div lang="en" aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden perspective-1500 -z-5">
       <div className="relative w-full h-full preserve-3d">
         {snippets.map((snippet) => (
           <motion.div
             key={snippet.id}
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{
-              opacity: [0.65, 0.9, 0.65],
+              opacity: [0.35, 0.55, 0.35],
               y: [0, -18, 0],
               x: mousePos.x * 24,
               rotateX: mousePos.y * -16,
@@ -126,7 +126,7 @@ export default function FloatingCodeSpace() {
               left: snippet.left,
               transformStyle: "preserve-3d",
             }}
-            className="absolute hidden md:block"
+            className="absolute hidden xl:block"
           >
             <div
               className={`px-3.5 py-2 rounded-xl backdrop-blur-xl bg-gradient-to-tr ${snippet.color} border shadow-2xl transition-all duration-300 font-mono text-xs`}

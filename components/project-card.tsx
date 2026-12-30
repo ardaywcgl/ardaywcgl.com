@@ -238,7 +238,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               </a>
             ) : (
               <span className="text-xs text-muted-foreground/60 font-mono">
-                Open Source
+                {project.githubUrl ? "Open Source" : t("common.privateRepo")}
               </span>
             )}
           </div>

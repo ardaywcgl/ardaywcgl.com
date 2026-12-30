@@ -29,8 +29,6 @@
     "outcome": "Sonuç",
     "technologies": "Teknolojiler",
     "sendMessage": "Mesaj Gönder",
-    "sending": "Gönderiliyor...",
-    "messageSent": "Mesaj başarıyla gönderildi! En kısa sürede size dönüş yapacağım.",
     "responseTime": "Ortalama Yanıt Süresi",
     "responseTimeDesc": "Genellikle 24 saat içinde yanıt veriyorum. Doğrudan bağlantı için LinkedIn veya e-posta üzerinden yazabilirsiniz.",
     "goHome": "Ana Sayfaya Dön",
@@ -41,7 +39,8 @@
     "statsFocus": "Full-Stack & AI Sistemleri",
     "statsEducation": "Fırat Üniversitesi",
     "details": "Detaylar",
-    "closeDetails": "Kapat"
+    "closeDetails": "Kapat",
+    "privateRepo": "Gizli repo"
   },
   "home": {
     "hero": {
@@ -106,13 +105,13 @@
     "title": "Projeler & Açık Kaynak Çalışmalarım",
     "subtitle": "GitHub üzerindeki aktif depolarımdan, okul ve kişisel projelerimden derlediğim yazılım koleksiyonu.",
     "noProjects": "Arama kriterine veya seçili kategoriye uygun proje bulunamadı.",
-    "searchPlaceholder": "Proje adı veya teknoloji ile ara (örn. React, C#, OpenCV, Python, Node)...",
+    "searchPlaceholder": "Proje veya teknoloji ara...",
     "showing": "Gösterilen:",
     "projectCount": "proje",
     "resetFilters": "Filtreleri Sıfırla",
     "noProjectsDesc": "Farklı bir arama terimi veya kategori deneyin.",
     "showAll": "Tüm Projeleri Göster",
-    "reposAndSolutions": "Açık Kaynak Çözüm & Depo",
+    "reposAndSolutions": "Proje",
     "filter": {
       "all": "Tümü",
       "fullstack": "Full Stack",
@@ -139,7 +138,10 @@
     "message": "Mesaj",
     "namePlaceholder": "Adınız",
     "emailPlaceholder": "e-posta@ornek.com",
-    "messagePlaceholder": "Mesajınız..."
+    "messagePlaceholder": "Mesajınız...",
+    "mailSubject": "Portfolyo sitesinden mesaj",
+    "openMail": "E-posta ile Gönder",
+    "mailOpened": "E-posta uygulamanız mesajınızla açılmalı; göndermek için oradan onaylayın. Açılmadıysa adresi yandan kopyalayabilirsiniz."
   },
   "timeline": {
     "title": "Zaman Çizelgesi"

@@ -3,6 +3,7 @@ import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import { posts, postsBySlug } from '@/lib/blog-data';
+import { pageAlternates } from '@/lib/site';
 
 export async function generateStaticParams() {
   const locales = ['tr', 'en'];
@@ -36,6 +37,7 @@ export async function generateMetadata({
       locale === 'tr'
         ? post.content.tr.substring(0, 160)
         : post.content.en.substring(0, 160),
+    alternates: pageAlternates(locale, `/notes/${slug}`),
   };
 }
 
@@ -88,6 +90,7 @@ export default async function NotePost({
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',
+                    timeZone: 'UTC',
                   })}
                 </time>
               </div>
