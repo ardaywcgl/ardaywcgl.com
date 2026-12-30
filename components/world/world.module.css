@@ -17,8 +17,8 @@
 
 /* Hakkımda: solda kâğıt, sağda yüzen vapur */
 .about { position: absolute; inset: 0 auto 0 0; z-index: 8; width: min(56vw, 780px); overflow: auto; overscroll-behavior: contain; }
-.leaving { animation: leave .8s cubic-bezier(.6, 0, .15, 1) forwards; }
-@keyframes leave { to { transform: translateX(-102%); } }
+.leaving { --away: translateX(-102%); animation: leave .8s cubic-bezier(.6, 0, .15, 1) forwards; }
+@keyframes leave { to { transform: var(--away); } }
 .sheet { min-height: 100%; padding: clamp(20px, 2.6vw, 36px) clamp(20px, 5vw, 72px) clamp(40px, 6vw, 80px); background: var(--paper); }
 .sheet > * { max-width: 35rem; }
 .sheetNav { display: flex; gap: 1.4rem; margin-bottom: clamp(24px, 3.2vw, 44px); }
@@ -54,8 +54,75 @@
 .tools li { margin-bottom: .55rem; }
 .tools b { font-weight: 800; }
 
+/* Sahne ve oyun arayüzü */
+.sea, .sea canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.sea canvas { cursor: pointer; touch-action: none; }
+.world[data-mode="about"] .sea canvas { cursor: default; }
+.name {
+  position: absolute; left: var(--edge); top: clamp(16px, 3vw, 32px); z-index: 3; margin: 0; pointer-events: none;
+  color: var(--paper); font-weight: 900; font-size: 1.75rem; line-height: .95; letter-spacing: -.03em; text-shadow: 0 2px 10px rgb(12 52 59 / .6);
+}
+.menu { position: absolute; right: var(--edge); top: clamp(16px, 3vw, 32px); z-index: 6; pointer-events: none; }
+.menu > * { pointer-events: auto; }
+.menuButtons, .settings { display: flex; gap: .35rem; }
+.menu ul {
+  width: max-content; max-height: calc(100dvh - 110px); margin: .5rem 0 0 auto; padding: .35rem; overflow: auto;
+  border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); list-style: none;
+}
+.menu li :is(button, a) { display: block; width: 100%; padding: .6rem .8rem .5rem; border-radius: 4px; text-align: left; font-weight: 600; text-decoration: none; }
+.menu li :is(button, a):hover { background: var(--mist); }
+.menuEnd { margin-top: .35rem; padding-top: .35rem; border-top: 1px solid var(--line); }
+.visited { margin-left: .6rem; color: var(--erguvan); font-weight: 800; }
+
+.label {
+  position: absolute; left: 0; top: 0; z-index: 2; visibility: hidden; padding: .35rem .65rem .25rem; border-radius: 4px;
+  background: var(--ink); color: var(--paper); font-weight: 800; font-size: .92rem; white-space: nowrap; will-change: transform;
+}
+.label:hover { background: var(--erguvan); }
+
+.miniMap {
+  position: absolute; left: var(--edge); bottom: calc(clamp(16px, 3vw, 28px) + 62px); z-index: 3; width: 158px; height: 158px;
+  border: 3px solid var(--paper); border-radius: 50%; background: #1a6a73;
+}
+.miniMap circle { fill: #86a852; stroke: #ead8a8; stroke-width: 3; cursor: pointer; }
+.miniMap circle:hover { stroke: #fff; }
+.miniMap .visitedIsland { fill: #c8558e; }
+.miniMap path { fill: #fff; stroke: var(--ink); stroke-width: 2; pointer-events: none; }
+
+.bottom {
+  position: absolute; left: var(--edge); bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom)); z-index: 3;
+  display: flex; gap: 1rem; align-items: center; max-width: calc(100% - 2 * var(--edge)); pointer-events: none;
+}
+.bottom .button { pointer-events: auto; }
+.bottom p { margin: 0; color: var(--paper); font-weight: 600; line-height: 1.35; text-shadow: 0 1px 6px rgb(12 52 59 / .9); }
+
+/* Yanaşınca açılan kart */
+.card {
+  position: absolute; right: var(--edge); bottom: clamp(16px, 3vw, 32px); z-index: 5; width: min(410px, calc(100% - 32px));
+  max-height: min(66dvh, 640px); padding: 1.4rem 1.5rem 1.5rem; overflow: auto; border-radius: 8px; background: var(--paper);
+  box-shadow: 0 18px 50px rgb(18 52 59 / .32); visibility: hidden; transform: translateY(calc(100% + 60px));
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .45s;
+}
+.card[data-open] { visibility: visible; transform: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.card h2 { margin: 0 2.5rem .5rem 0; font-size: 1.7rem; font-weight: 900; line-height: 1.08; letter-spacing: -.02em; }
+.card h3 { margin: 0 0 .15rem; font-weight: 800; }
+.card p { margin: 0 0 .9rem; }
+.card details { margin-bottom: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.card summary { padding: .2rem 0 .5rem; font-weight: 800; cursor: pointer; }
+.cardLinks { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cardLinks .button:first-child { border-color: var(--erguvan); background: var(--erguvan); color: #fff; }
+.cardLinks .button:first-child:hover { border-color: var(--ink); background: var(--ink); }
+.close { position: absolute; right: .7rem; top: .7rem; width: 44px; height: 44px; border-radius: 6px; font-size: 1.7rem; line-height: 1; }
+.close:hover { background: var(--mist); }
+
 /* Düz proje listesi */
-.list { position: absolute; inset: 0; z-index: 7; overflow: auto; padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 72px) 80px; background: var(--paper); }
+.listPage { position: absolute; inset: 0; z-index: 7; overflow: auto; background: var(--paper); }
+.listBar {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center;
+  max-width: calc(42rem + 2 * clamp(20px, 5vw, 72px)); margin-inline: auto; padding: 1rem clamp(20px, 5vw, 72px) .8rem; background: var(--paper);
+}
+.listBar p { margin: 0; font-weight: 600; }
+.list { padding: clamp(20px, 3vw, 40px) clamp(20px, 5vw, 72px) 80px; }
 .list > * { max-width: 42rem; margin-inline: auto; }
 .list h1 { font-weight: 900; font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1; letter-spacing: -.03em; }
 .list article { padding: 2.2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
@@ -68,6 +135,19 @@
 
 @media (max-width: 700px) {
   .about { width: 100%; }
+  .leaving { --away: translateY(102%); }
+  .name { font-size: 1.35rem; }
+  .button { padding-inline: .7rem; }
+  .miniMap { display: none; }
+  .menu { left: var(--edge); }
+  .menuButtons { justify-content: flex-end; }
+  .menu ul { width: 100%; }
+  .settings { position: fixed; left: var(--edge); bottom: calc(clamp(16px, 3vw, 28px) + 56px + env(safe-area-inset-bottom)); }
+  .bottom { gap: .5rem; }
+  .bottom p { font-size: .9rem; line-height: 1.2; }
+  .label { font-size: .85rem; }
+  .game[data-card] :is(.bottom, .settings) { visibility: hidden; }
+  .card { right: 0; bottom: 0; width: 100%; max-height: 60dvh; padding-bottom: calc(1.4rem + env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0; }
   .sheet { min-height: 73dvh; margin-top: 27dvh; padding-top: 8px; }
   .sheetNav { margin-bottom: 10px; }
   .sheet h1 { margin-bottom: .9rem; font-size: clamp(2.2rem, 11.5vw, 3.2rem); }
@@ -75,7 +155,6 @@
   .reach > div { grid-template-columns: 1fr auto; column-gap: .6rem; padding: .6rem 0 .5rem; }
   .reach dt { grid-column: 1 / -1; font-size: .95rem; line-height: 1.2; }
   .reach dd a { font-size: min(1.02rem, 3.7vw); }
-  @keyframes leave { to { transform: translateY(102%); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .world *, .leaving { animation-duration: .01s; transition-duration: .01s !important; }
