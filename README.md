@@ -1,99 +1,42 @@
-# Yasir Arda Ayvacıoğlu - Personal Website
+# Yasir Arda Ayvacıoğlu: kişisel site
 
-A modern, bilingual (Turkish/English) autobiographical personal website built with Next.js, TypeScript, Tailwind CSS, and next-intl.
+Türkçe ve İngilizce portfolyo sitesi. Ana sayfa beni anlatır; "Projelerim" düğmesi, projelerin birer ada olduğu ve vapurla gezilen 3B haritayı açar.
 
-## Features
+Yayında: https://ardayvcglcom.vercel.app
 
-- **Modern Stack**: Next.js 14 (App Router) + TypeScript + Tailwind CSS
-- **Internationalization**: Full Turkish (default) and English support with next-intl
-- **Dark/Light Mode**: Toggle between themes with smooth transitions
-- **Responsive Design**: Works seamlessly on mobile, tablet, and desktop
-- **SEO Optimized**: Proper metadata and semantic HTML for both languages
-- **Fast Loading**: Optimized for performance
-- **Accessible**: Built with accessibility in mind
+Next.js 14, TypeScript, Three.js, next-intl ve Vitest ile yazıldı. Tailwind yalnızca yazılarda kullanılır.
 
-## Pages
+## Çalıştırma
 
-- **Home** (`/tr` or `/en`): Hero section, about preview, featured projects, skills, and CTA
-- **About** (`/tr/about` or `/en/about`): Long-form autobiography, timeline, and personal values
-- **Projects** (`/tr/projects` or `/en/projects`): Project gallery with filtering by category (Backend, Full Stack, School, Personal)
-- **Notes** (`/tr/notes` or `/en/notes`): Blog/notes section for study notes and technical articles
-- **Contact** (`/tr/contact` or `/en/contact`): Contact form and social links
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm/yarn/pnpm
-
-### Installation
-
-1. Install dependencies:
 ```bash
 npm install
-```
-
-2. Run the development server:
-```bash
-npm run dev
-```
-
-3. Open [http://localhost:3000](http://localhost:3000) in your browser. The default language is Turkish, but you can access English via `/en`.
-
-### Build for Production
-
-```bash
+npm run dev      # http://localhost:3000
+npm test         # rota, tuş, kayıt ve çeviri kuralları
+npm run lint
 npm run build
-npm start
 ```
 
-## Project Structure
+## Sayfalar
 
-```
-.
-├── app/
-│   ├── [locale]/           # Internationalized pages
-│   │   ├── about/          # About page
-│   │   ├── projects/       # Projects page
-│   │   ├── notes/          # Notes/Blog pages
-│   │   │   └── [slug]/     # Individual note pages
-│   │   ├── contact/        # Contact page
-│   │   ├── layout.tsx      # Locale layout with i18n
-│   │   └── page.tsx        # Home page
-│   ├── layout.tsx          # Root layout (redirects to locale)
-│   ├── page.tsx            # Root page (redirects to default locale)
-│   └── globals.css         # Global styles
-├── components/             # Reusable components
-│   ├── navbar.tsx         # Navigation bar with language switcher
-│   ├── footer.tsx         # Footer
-│   ├── project-card.tsx   # Project card component
-│   └── theme-provider.tsx # Theme provider
-├── lib/                   # Utility functions and data
-│   └── projects.ts        # Project data (bilingual)
-├── messages/              # Translation files
-│   ├── tr.json           # Turkish translations
-│   └── en.json           # English translations
-├── i18n.ts               # Internationalization configuration
-├── middleware.ts         # Next.js middleware for locale routing
-└── public/               # Static assets
-```
+| Adres | İçerik |
+|---|---|
+| `/`, `/en` | Hakkımda |
+| `/projects`, `/en/projects` | Vapurlu harita; `#allgaming` gibi bir ek doğrudan o adaya götürür |
+| `/notes`, `/en/notes` | Yazılar |
 
-## Customization
+Tarayıcı 3B sahneyi açamazsa aynı projeler düz liste olarak görünür.
 
-- Update personal information in `app/[locale]/layout.tsx` (metadata)
-- Modify project data in `lib/projects.ts` (bilingual format)
-- Edit page content in individual page files under `app/[locale]/`
-- Update translations in `messages/tr.json` and `messages/en.json`
-- Customize colors in `tailwind.config.ts` and `app/globals.css`
+## Klasörler
 
-## Content Structure
+- `app/[locale]/(dunya)`: Hakkımda ve harita. İkisi ortak düzeni paylaşır, bu yüzden sahne sayfa geçişinde kapanmaz.
+- `app/[locale]/(site)`: yazılar.
+- `components/world`: React arayüzü (düğmeler, kart, liste).
+- `lib/world`: harita, rota ve oyun kuralları. Sahnenin kendisi `scene/` altındadır, React bilmez.
+- `messages`: iki dildeki arayüz metinleri.
 
-All content is written in both Turkish and English. The default language is Turkish, but users can switch between languages using the language switcher in the navbar.
+## Yeni proje ekleme
 
-- Projects include Problem, Solution, Outcome, and What I Learned sections in both languages
-- Notes/Blog posts are available in both languages
-- All UI text is internationalized
-
-## License
-
-MIT
+1. `lib/projects.ts` içine projeyi iki dilde ekle.
+2. `lib/world/places.ts` içine aynı `id` ile adanın yerini ve modelini ekle.
+3. Yeni bir model gerekiyorsa `lib/world/scene/island-models.ts` içine yaz.
+4. `npm test` çalıştır: adaların çakışmadığını ve her iskeleye rota bulunduğunu denetler.

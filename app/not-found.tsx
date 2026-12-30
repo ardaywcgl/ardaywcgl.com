@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Overpass } from 'next/font/google';
-import './globals.css';
 
 const overpass = Overpass({ subsets: ['latin', 'latin-ext'], display: 'swap' });
 

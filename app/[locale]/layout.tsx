@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { locales } from '@/i18n';
 import { SITE_URL, localizedUrl } from '@/lib/site';
 import { Overpass } from 'next/font/google';
-import '../globals.css';
 
 const overpass = Overpass({ subsets: ['latin', 'latin-ext'], display: 'swap' });
 
