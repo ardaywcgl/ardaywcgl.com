@@ -1,0 +1,82 @@
+/* Vapurlu dünyanın görünümü: deniz, kâğıt ve erguvan. */
+.world {
+  --ink: #12343b; --paper: #fbfaf5; --erguvan: #a8326f; --mist: #d3e5e1; --line: #c9d6d3; --soft: #3f5f65;
+  --edge: clamp(16px, 3vw, 40px);
+  position: fixed; inset: 0; overflow: hidden; color-scheme: light;
+  background: #1a6a73; color: var(--ink); font-size: 16px; line-height: 1.5;
+}
+.world :focus-visible { outline: 3px solid var(--erguvan); outline-offset: 2px; }
+.world [tabindex="-1"] { outline: none; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem .9rem .4rem;
+  border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink);
+  font-weight: 800; white-space: nowrap; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+
+/* Hakkımda: solda kâğıt, sağda yüzen vapur */
+.about { position: absolute; inset: 0 auto 0 0; z-index: 8; width: min(56vw, 780px); overflow: auto; overscroll-behavior: contain; }
+.leaving { animation: leave .8s cubic-bezier(.6, 0, .15, 1) forwards; }
+@keyframes leave { to { transform: translateX(-102%); } }
+.sheet { min-height: 100%; padding: clamp(20px, 2.6vw, 36px) clamp(20px, 5vw, 72px) clamp(40px, 6vw, 80px); background: var(--paper); }
+.sheet > * { max-width: 35rem; }
+.sheetNav { display: flex; gap: 1.4rem; margin-bottom: clamp(24px, 3.2vw, 44px); }
+.sheetNav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: none; }
+.sheetNav a:hover { color: var(--erguvan); }
+.sheet h1 { margin: 0 0 1.4rem; font-weight: 900; font-size: clamp(2.5rem, 5.4vw, 4.9rem); line-height: .93; letter-spacing: -.035em; }
+.sheet h2 { margin: 2.8rem 0 .5rem; font-size: 1.55rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.sheet p { margin: 0 0 .9rem; }
+.sheet .lead { margin-bottom: 1.8rem; font-size: clamp(1.12rem, 1.5vw, 1.32rem); }
+.sheet .note { margin: .6rem 0 0; }
+.note { color: var(--soft); }
+.go {
+  display: inline-flex; align-items: center; min-height: 58px; padding: .85rem 1.7rem .7rem; border-radius: 6px;
+  background: var(--erguvan); color: #fff; font-weight: 900; font-size: 1.3rem; text-decoration: none;
+}
+.go:hover { background: var(--ink); }
+.sheet h2 ~ .go { margin-top: 1.2rem; }
+
+.reach { margin: 2.6rem 0 0; border-top: 2px solid var(--ink); }
+.reach > div {
+  display: grid; grid-template-columns: 6.2rem 1fr auto; gap: .3rem 1rem; align-items: center;
+  min-height: 58px; border-bottom: 1px solid var(--line);
+}
+.reach dt { color: var(--soft); }
+.reach dd { min-width: 0; margin: 0; }
+.reach dd a {
+  font-weight: 800; font-size: 1.1rem; overflow-wrap: anywhere;
+  text-decoration: underline 2px var(--erguvan); text-underline-offset: 4px;
+}
+.reach dd a:hover { color: var(--erguvan); }
+.reach .button { min-width: 6rem; padding-inline: .5rem; }
+.tools { margin: .8rem 0 0; padding: 0; list-style: none; }
+.tools li { margin-bottom: .55rem; }
+.tools b { font-weight: 800; }
+
+/* Düz proje listesi */
+.list { position: absolute; inset: 0; z-index: 7; overflow: auto; padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 72px) 80px; background: var(--paper); }
+.list > * { max-width: 42rem; margin-inline: auto; }
+.list h1 { font-weight: 900; font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1; letter-spacing: -.03em; }
+.list article { padding: 2.2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
+.list h2 { margin: 0 0 .5rem; font-weight: 900; font-size: 1.7rem; line-height: 1.1; letter-spacing: -.02em; }
+.list h3 { margin: 1rem 0 .1rem; font-weight: 800; }
+.list p { margin: 0 0 .5rem; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; padding-top: .8rem; }
+.links a { font-weight: 800; text-decoration: underline 2px var(--erguvan); text-underline-offset: 4px; }
+.links a:hover { color: var(--erguvan); }
+
+@media (max-width: 700px) {
+  .about { width: 100%; }
+  .sheet { min-height: 73dvh; margin-top: 27dvh; padding-top: 8px; }
+  .sheetNav { margin-bottom: 10px; }
+  .sheet h1 { margin-bottom: .9rem; font-size: clamp(2.2rem, 11.5vw, 3.2rem); }
+  .sheet .lead { margin-bottom: 1.3rem; }
+  .reach > div { grid-template-columns: 1fr auto; column-gap: .6rem; padding: .6rem 0 .5rem; }
+  .reach dt { grid-column: 1 / -1; font-size: .95rem; line-height: 1.2; }
+  .reach dd a { font-size: min(1.02rem, 3.7vw); }
+  @keyframes leave { to { transform: translateY(102%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world *, .leaving { animation-duration: .01s; transition-duration: .01s !important; }
+}

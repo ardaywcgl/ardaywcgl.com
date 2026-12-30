@@ -169,5 +169,34 @@
       "title": "Otantik İş",
       "description": "Gerçek problemleri çözen veya anlamlı deneyimler yaratan projeler üzerinde çalışmak istiyorum."
     }
+  },
+  "world": {
+    "lead": "Fırat Üniversitesi'nde yazılım mühendisliği okuyorum, üçüncü sınıftayım. Web siteleri, oyunlar ve otomasyonlar yapmayı seviyorum; en çok da işin arka tarafını, yani sunucuyu ve veritabanını.",
+    "projects": "Projelerim",
+    "projectsNote": "{count} projemi vapurla gezilen küçük bir haritaya yerleştirdim.",
+    "startTitle": "Nasıl başladım?",
+    "start1": "Lisede yazdığım ilk Python kodu basit bir şeydi, ama bilgisayarın tam olarak istediğimi yapması beni büyüledi. Sonra HTML, CSS ve JavaScript ile arayüz yazmaya başladım.",
+    "start2": "Bir projede API yazmam gerekince asıl ilgimin orada olduğunu fark ettim. Sunucu tarafı, veritabanı tasarımı ve sistemin nasıl kurulduğu bana daha çok hitap ediyor.",
+    "workTitle": "Nasıl çalışıyorum?",
+    "work": "Yaparak öğreniyorum. Kod yazmadan önce neyi, kimin için çözdüğümü düşünüyorum; sonra küçük bir sürüm çıkarıp deniyor ve oradan ilerliyorum. Kod yazıldığından çok okunduğu için okunabilir olmasına özen gösteriyorum.",
+    "toolsTitle": "Neler kullanıyorum?",
+    "toolsDesktop": "Masaüstü",
+    "toolsWeb": "Web",
+    "toolsData": "Veritabanı",
+    "toolsAi": "Yapay zekâ",
+    "wantTitle": "Ne istiyorum?",
+    "want": "Kodumun birinin hayatını biraz kolaylaştırmasını. Staj, iş ya da birlikte yapılacak bir proje için bana yazabilirsin.",
+    "email": "E-posta",
+    "copy": "Kopyala",
+    "copied": "Alındı",
+    "copyFailed": "Olmadı",
+    "problem": "Sorun",
+    "solution": "Çözüm",
+    "outcome": "Sonuç",
+    "openCode": "Kodu GitHub'da aç",
+    "openSite": "Siteyi aç",
+    "noCode": "Bu projenin kodu herkese açık değil.",
+    "notes": "Yazılar",
+    "otherLanguage": "English"
   }
 }

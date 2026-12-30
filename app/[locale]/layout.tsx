@@ -3,13 +3,10 @@ import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales } from '@/i18n';
 import { SITE_URL, localizedUrl } from '@/lib/site';
-import { Inter } from 'next/font/google';
+import { Overpass } from 'next/font/google';
 import '../globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
-import Navbar from '@/components/navbar';
-import Footer from '@/components/footer';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const overpass = Overpass({ subsets: ['latin', 'latin-ext'], display: 'swap' });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -21,10 +18,7 @@ type Props = {
 };
 
 export const viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  themeColor: '#1a6a73',
   width: 'device-width',
   initialScale: 1,
 };
@@ -99,20 +93,9 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={overpass.className}>
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <div className="flex min-h-screen flex-col">
-              <Navbar />
-              <main className="flex-1 pt-16 sm:pt-20">{children}</main>
-              <Footer />
-            </div>
-          </ThemeProvider>
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

@@ -169,5 +169,34 @@
       "title": "Authentic Work",
       "description": "I want to work on projects that matter, whether that's solving real problems or creating meaningful experiences."
     }
+  },
+  "world": {
+    "lead": "I'm a third-year software engineering student at Fırat University. I love building websites, games and automations, and most of all the part behind them: the server and the database.",
+    "projects": "My projects",
+    "projectsNote": "I placed my {count} projects on a small map you explore by ferry.",
+    "startTitle": "How did I start?",
+    "start1": "The first Python code I wrote in high school was simple, but seeing the computer do exactly what I asked fascinated me. Then I moved on to building interfaces with HTML, CSS and JavaScript.",
+    "start2": "When a project needed an API, I realised that was what really interested me. Server-side work, database design and how a system fits together appeal to me more.",
+    "workTitle": "How do I work?",
+    "work": "I learn by building. Before writing code I think about what I'm solving and for whom; then I make a small version, try it and go from there. Code is read more than it is written, so I take care to keep it readable.",
+    "toolsTitle": "What do I use?",
+    "toolsDesktop": "Desktop",
+    "toolsWeb": "Web",
+    "toolsData": "Database",
+    "toolsAi": "AI",
+    "wantTitle": "What do I want?",
+    "want": "For my code to make someone's life a little easier. If you have an internship, a job or a project in mind, write to me.",
+    "email": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Failed",
+    "problem": "Problem",
+    "solution": "Solution",
+    "outcome": "Outcome",
+    "openCode": "Open the code on GitHub",
+    "openSite": "Open the site",
+    "noCode": "This project's code is not public.",
+    "notes": "Notes",
+    "otherLanguage": "Türkçe"
   }
 }
