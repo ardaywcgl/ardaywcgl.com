@@ -33,7 +33,7 @@ export function PlaceCard({ id, locale, onClose }: Props) {
     : [[t('writeEmail'), `mailto:${EMAIL}`], ['GitHub', GITHUB_URL], ['LinkedIn', LINKEDIN_URL]];
 
   return (
-    <section className={styles.card} data-open={id !== null || undefined}>
+    <section className={styles.card} data-panel data-open={id !== null || undefined}>
       <button className={styles.close} onClick={onClose} aria-label={t('close')}>×</button>
       <div key={shownId}>
         <h2 ref={heading} tabIndex={-1}>{project ? project.shortName[locale] : t('contactName')}</h2>

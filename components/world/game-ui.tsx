@@ -13,7 +13,8 @@ interface Props {
   goTo(id: string): void;
   seen: Set<string>;
   message: string;
-  cardOpen: boolean;
+  /** Vapurun yanaştığı ada */
+  docked: string | null;
   menuOpen: boolean;
   setMenuOpen(open: boolean): void;
   dusk: boolean;
@@ -25,13 +26,13 @@ interface Props {
 
 /** Oyunun üstündeki düğmeler, ada etiketleri ve mini harita */
 export function GameUi(props: Props) {
-  const { locale, world, goTo, seen, message, cardOpen, menuOpen, setMenuOpen, dusk, setDusk, sound, setSound, openList } = props;
+  const { locale, world, goTo, seen, message, docked, menuOpen, setMenuOpen, dusk, setDusk, sound, setSound, openList } = props;
   const t = useTranslations('world');
   const otherLocale = locale === 'tr' ? 'en' : 'tr';
   const nameOf = (id: string) => projects.find((project) => project.id === id)?.shortName[locale] ?? t('contactName');
 
   return (
-    <div data-card={cardOpen || undefined} className={styles.game}>
+    <div data-card={docked !== null || undefined} className={styles.game}>
       <p className={styles.name} data-name aria-hidden="true">Yasir Arda<br />Ayvacıoğlu</p>
 
       <nav className={styles.menu}>
@@ -45,7 +46,7 @@ export function GameUi(props: Props) {
             {t('docks')}
           </button>
         </div>
-        <ul id="iskeleler" hidden={!menuOpen}>
+        <ul id="iskeleler" data-panel hidden={!menuOpen}>
           {PLACES.map(({ id }) => (
             <li key={id}>
               <button onClick={() => goTo(id)}>
@@ -55,7 +56,10 @@ export function GameUi(props: Props) {
             </li>
           ))}
           <li className={styles.menuEnd}><button onClick={openList}>{t('viewAsList')}</button></li>
-          <li><Link href="/projects" locale={otherLocale} lang={otherLocale}>{t('otherLanguage')}</Link></li>
+          <li>
+            {/* Düz bağlantı: Next'in Link'i, dil yönlendirmesinde adresteki adayı (#) düşürüyor. */}
+            <a href={`/${otherLocale}/projects${docked ? `#${docked}` : ''}`} lang={otherLocale}>{t('otherLanguage')}</a>
+          </li>
         </ul>
       </nav>
 

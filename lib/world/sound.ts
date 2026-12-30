@@ -33,6 +33,9 @@ export function createSound() {
   }
 
   return {
+    get isSeaOn() {
+      return seaOn;
+    },
     setSea(on: boolean) {
       if (on === seaOn) return;
       seaOn = on;

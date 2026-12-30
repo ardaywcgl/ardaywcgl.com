@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { createQualityMeter, gameKey, loadSeen, placeFromHash, saveSeen, type Mode } from '@/lib/world/rules';
+import { createQualityMeter, layerToClose, listTarget, gameKey, loadSeen, placeFromHash, saveSeen, type Mode } from '@/lib/world/rules';
 
-const key = { code: '', ctrlKey: false, metaKey: false, altKey: false, onControl: false };
+const key = { code: '', ctrlKey: false, metaKey: false, altKey: false, onControl: false, inPanel: false };
 const game: { mode: Mode; listOpen: boolean } = { mode: 'game', listOpen: false };
 
 describe('tuşlar', () => {
-  test('oyunda yön, simit, düdük ve kapatma', () => {
-    const codes = ['ArrowUp', 'KeyW', 'ArrowDown', 'KeyS', 'ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD', 'Space', 'KeyH', 'Escape'];
+  test('oyunda yön, simit ve düdük', () => {
+    const codes = ['ArrowUp', 'KeyW', 'ArrowDown', 'KeyS', 'ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD', 'Space', 'KeyH'];
     expect(codes.map((code) => gameKey({ ...key, code }, game))).toEqual([
-      'up', 'up', 'down', 'down', 'left', 'left', 'right', 'right', 'simit', 'horn', 'close',
+      'up', 'up', 'down', 'down', 'left', 'left', 'right', 'right', 'simit', 'horn',
     ]);
     expect(gameKey({ ...key, code: 'KeyQ' }, game)).toBeNull();
   });
@@ -50,6 +50,28 @@ describe('gezilenler', () => {
     const storage = { getItem: () => saved, setItem: (_: string, v: string) => { saved = v; } } as unknown as Storage;
     saveSeen(storage, new Set(['allgaming', 'contact']));
     expect(loadSeen(storage)).toEqual(new Set(['allgaming', 'contact']));
+  });
+});
+
+describe('okurken', () => {
+  test('kart ya da menüdeki bir düğmedeyken oklar sayfayı kaydırır, alttaki düğmelerde vapuru sürer', () => {
+    expect(gameKey({ ...key, code: 'ArrowDown', onControl: true, inPanel: true }, game)).toBeNull();
+    expect(gameKey({ ...key, code: 'ArrowDown', onControl: true }, game)).toBe('down');
+    expect(gameKey({ ...key, code: 'ArrowDown', inPanel: true }, game)).toBe('down'); // kartın başlığı: vapur ayrılabilir
+  });
+
+  test('Esc yalnızca en üstteki katmanı kapatır', () => {
+    expect(layerToClose({ menuOpen: true, listOpen: false, cardOpen: true })).toBe('menu');
+    expect(layerToClose({ menuOpen: false, listOpen: true, cardOpen: true })).toBe('list');
+    expect(layerToClose({ menuOpen: false, listOpen: false, cardOpen: true })).toBe('card');
+    expect(layerToClose({ menuOpen: false, listOpen: false, cardOpen: false })).toBeNull();
+  });
+
+  test('3B kapanınca liste okunan projeden açılır', () => {
+    expect(listTarget('allgaming', '')).toBe('proje-allgaming');
+    expect(listTarget(null, '#budget-tracker')).toBe('proje-budget-tracker');
+    expect(listTarget(null, '#yanlis')).toBeNull();
+    expect(listTarget('contact', '#contact')).toBeNull();
   });
 });
 

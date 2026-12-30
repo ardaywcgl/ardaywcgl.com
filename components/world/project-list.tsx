@@ -9,9 +9,9 @@ export function ProjectList() {
 
   return (
     <main className={styles.list}>
-      <h1>{t('projects')}</h1>
+      <h1 tabIndex={-1}>{t('projects')}</h1>
       {projects.map((project) => (
-        <article key={project.id} id={`proje-${project.id}`}>
+        <article key={project.id} id={`proje-${project.id}`} tabIndex={-1}>
           <h2>{project.shortName[locale]}</h2>
           <p>{project.description[locale]}</p>
           <p className={styles.note}>{project.technologies.join(', ')}</p>

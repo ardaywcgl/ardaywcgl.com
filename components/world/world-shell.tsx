@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, usePathname } from '@/lib/navigation';
 import { createHandle } from '@/lib/world/handle';
 import { PLACES } from '@/lib/world/places';
-import { loadSeen, placeFromHash, saveSeen, type Mode } from '@/lib/world/rules';
+import { layerToClose, listTarget, loadSeen, placeFromHash, saveSeen, type Mode } from '@/lib/world/rules';
 import { GameUi } from './game-ui';
 import { PlaceCard } from './place-card';
 import styles from './world.module.css';
@@ -49,6 +49,8 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
   const backToMap = useRef<HTMLButtonElement>(null);
   const modeNow = useRef(mode);
   modeNow.current = mode;
+  const dockedNow = useRef(docked);
+  dockedNow.current = docked;
   const messageTimer = useRef<ReturnType<typeof setTimeout>>();
 
   const sceneWorks = status === 'loading' || status === 'ready';
@@ -117,8 +119,9 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
   useEffect(() => world.setPaused(listOpen), [world, listOpen]);
   useEffect(() => world.setDusk(dusk), [world, dusk]);
   useEffect(() => {
-    if (sound || status === 'ready') world.setSound(sound);
-  }, [world, sound, status]);
+    // Liste ses düğmesini örter; susturulamayan ses çalmasın.
+    if (sound || status === 'ready') world.setSound(sound && !listOpen);
+  }, [world, sound, status, listOpen]);
 
   /* Sayfa değişince: odak, ipucu ve adresteki ada */
   const firstMode = useRef(true);
@@ -127,7 +130,9 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
     setListRequested(false);
     if (mode === 'about') {
       setSound(false);
-      if (!firstMode.current) shell.current?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
+      // Sayfa değil kâğıt kaydığı için odak ilk açılışta da orada olmalı; yoksa PageDown ve oklar işlemez.
+      const target = shell.current?.querySelector<HTMLElement>(firstMode.current ? 'main' : 'h1');
+      if (!firstMode.current || document.activeElement === document.body) target?.focus({ preventScroll: true });
     } else {
       sea.current?.focus({ preventScroll: true });
       const touch = window.matchMedia('(pointer: coarse), (max-width: 700px)').matches;
@@ -148,15 +153,19 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Escape') return;
-      if (document.activeElement?.closest('#iskeleler')) {
-        shell.current?.querySelector<HTMLElement>('[aria-controls="iskeleler"]')?.focus();
+      const layer = layerToClose({ menuOpen, listOpen: listRequested, cardOpen: docked !== null && !listOpen });
+      if (layer === 'menu') {
+        if (document.activeElement?.closest('#iskeleler')) {
+          shell.current?.querySelector<HTMLElement>('[aria-controls="iskeleler"]')?.focus();
+        }
+        setMenuOpen(false);
       }
-      setMenuOpen(false);
-      setListRequested(false);
+      if (layer === 'list') setListRequested(false);
+      if (layer === 'card') world.leaveCard();
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [world, menuOpen, listRequested, listOpen, docked]);
 
   /* Liste açılınca odak geri dönüş düğmesine, kapanınca haritaya gider. */
   const listWasOpen = useRef(false);
@@ -165,6 +174,16 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
     else if (listWasOpen.current && modeNow.current === 'game') sea.current?.focus({ preventScroll: true });
     listWasOpen.current = listRequested;
   }, [listRequested]);
+
+  /* 3B açılmadığı için liste kendiliğinden geldiyse odak okunan ya da istenen projeye gider. */
+  const listForced = listOpen && !sceneWorks;
+  useEffect(() => {
+    if (!listForced) return;
+    const id = listTarget(dockedNow.current, window.location.hash);
+    const target = (id && document.getElementById(id)) || shell.current?.querySelector<HTMLElement>('main h1');
+    target?.focus({ preventScroll: true });
+    if (id) target?.scrollIntoView();
+  }, [listForced]);
 
   function goTo(id: string) {
     setMenuOpen(false);
@@ -200,7 +219,7 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
           goTo={goTo}
           seen={seen}
           message={status === 'loading' ? t('loading') : message ?? counter}
-          cardOpen={docked !== null}
+          docked={docked}
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
           dusk={dusk}

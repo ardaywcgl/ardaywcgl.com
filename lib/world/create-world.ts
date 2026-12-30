@@ -128,15 +128,15 @@ export function createWorld(elements: WorldElements, events: WorldEvents, { calm
     setDocked(null);
   }
 
-  function horn() {
-    sound.horn();
+  function horn({ silent = false } = {}) {
+    if (!silent) sound.horn();
     gulls.scare();
     for (let i = 0; i < 5; i++) ferry.puff();
   }
 
-  /** Son iskeleye de uğranınca: düdük ve simit yağmuru */
+  /** Son iskeleye de uğranınca: düdük (ses açıksa) ve simit yağmuru */
   function celebrate() {
-    horn();
+    horn({ silent: !sound.isSeaOn });
     for (let i = 0; i < 14; i++) {
       const timer = setTimeout(() => {
         timers.delete(timer);
@@ -149,12 +149,12 @@ export function createWorld(elements: WorldElements, events: WorldEvents, { calm
   /* ---- girdi */
 
   function onKeyDown(event: KeyboardEvent) {
-    const onControl = event.target instanceof Element && event.target.closest('button, a, summary') !== null;
+    const isInside = (selector: string) => event.target instanceof Element && event.target.closest(selector) !== null;
     const key = gameKey({
-      code: event.code, ctrlKey: event.ctrlKey, metaKey: event.metaKey, altKey: event.altKey, onControl,
+      code: event.code, ctrlKey: event.ctrlKey, metaKey: event.metaKey, altKey: event.altKey,
+      onControl: isInside('button, a, summary'), inPanel: isInside('[data-panel]'),
     }, { mode, listOpen: paused });
     if (!key) return;
-    if (key === 'close') return leaveCard();
     if (key === 'horn') return event.repeat ? undefined : horn();
     event.preventDefault(); // oklar ve boşluk sayfayı kaydırmasın
     if (key === 'simit') return event.repeat ? undefined : gulls.throwSimit();
@@ -164,7 +164,7 @@ export function createWorld(elements: WorldElements, events: WorldEvents, { calm
   }
 
   function onKeyUp(event: KeyboardEvent) {
-    const key = gameKey({ code: event.code, ctrlKey: false, metaKey: false, altKey: false, onControl: false }, { mode, listOpen: paused });
+    const key = gameKey({ code: event.code, ctrlKey: false, metaKey: false, altKey: false, onControl: false, inPanel: false }, { mode, listOpen: paused });
     if (key) pressed.delete(key);
   }
 
@@ -289,7 +289,7 @@ export function createWorld(elements: WorldElements, events: WorldEvents, { calm
     setDusk: daylight.setDusk,
     setSound: sound.setSea,
     throwSimit: gulls.throwSimit,
-    horn,
+    horn: () => horn(),
     dispose() {
       renderer.setAnimationLoop(null);
       observer.disconnect();
