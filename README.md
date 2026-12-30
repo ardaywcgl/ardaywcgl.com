@@ -11,7 +11,7 @@ Next.js 14, TypeScript, Three.js, next-intl ve Vitest ile yazıldı. Tailwind ya
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm test         # rota, tuş, kayıt ve çeviri kuralları
+npm test         # rota, tuş, kayıt, çeviri ve arayüz kuralları
 npm run lint
 npm run build
 ```

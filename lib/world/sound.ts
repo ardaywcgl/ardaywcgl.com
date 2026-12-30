@@ -10,6 +10,12 @@ export function createSound() {
     return context;
   }
 
+  function onVisibilityChange() {
+    if (document.hidden) void context?.suspend();
+    else void context?.resume();
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   /** Süzgeçten geçen gürültü, yavaşça açılıp kapanınca dalga gibi duyulur. */
   function startSea(audio: AudioContext) {
     const length = audio.sampleRate * 4;
@@ -79,6 +85,7 @@ export function createSound() {
       }
     },
     dispose() {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       void context?.close();
       context = null;
     },

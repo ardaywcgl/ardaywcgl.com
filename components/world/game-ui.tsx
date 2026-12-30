@@ -39,7 +39,7 @@ export function GameUi(props: Props) {
         <div className={styles.menuButtons}>
           <Link className={styles.button} href="/">{t('about')}</Link>
           <span className={styles.settings}>
-            <button className={styles.button} aria-pressed={sound} onClick={() => setSound(!sound)}>{t(sound ? 'soundOff' : 'soundOn')}</button>
+            <button className={styles.button} onClick={() => setSound(!sound)}>{t(sound ? 'soundOff' : 'soundOn')}</button>
             <button className={styles.button} onClick={() => setDusk(!dusk)}>{t(dusk ? 'makeDay' : 'makeEvening')}</button>
           </span>
           <button className={styles.button} aria-expanded={menuOpen} aria-controls="iskeleler" onClick={() => setMenuOpen(!menuOpen)}>

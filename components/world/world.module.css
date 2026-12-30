@@ -121,6 +121,8 @@
   position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center;
   max-width: calc(42rem + 2 * clamp(20px, 5vw, 72px)); margin-inline: auto; padding: 1rem clamp(20px, 5vw, 72px) .8rem; background: var(--paper);
 }
+.barLink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: none; }
+.barLink:hover { color: var(--erguvan); }
 .listBar p { margin: 0; font-weight: 600; }
 .list { padding: clamp(20px, 3vw, 40px) clamp(20px, 5vw, 72px) 80px; }
 .list article { scroll-margin-top: 90px; }

@@ -123,7 +123,14 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
     if (sound || status === 'ready') world.setSound(sound && !listOpen);
   }, [world, sound, status, listOpen]);
 
-  /* Sayfa değişince: odak, ipucu ve adresteki ada */
+  /* İpucu, deniz göründükten sonra verilir. */
+  useEffect(() => {
+    if (mode === 'about' || status !== 'ready') return;
+    const touch = window.matchMedia('(pointer: coarse), (max-width: 700px)').matches;
+    say(t(touch ? 'hintTouch' : 'hintKeys'), HINT_MS);
+  }, [mode, status, say, t]);
+
+  /* Sayfa değişince: odak ve adresteki ada */
   const firstMode = useRef(true);
   useEffect(() => {
     setMenuOpen(false);
@@ -131,12 +138,10 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
     if (mode === 'about') {
       setSound(false);
       // Sayfa değil kâğıt kaydığı için odak ilk açılışta da orada olmalı; yoksa PageDown ve oklar işlemez.
-      const target = shell.current?.querySelector<HTMLElement>(firstMode.current ? 'main' : 'h1');
+      const target = shell.current?.querySelector<HTMLElement>(firstMode.current ? 'main' : 'main h1');
       if (!firstMode.current || document.activeElement === document.body) target?.focus({ preventScroll: true });
     } else {
       sea.current?.focus({ preventScroll: true });
-      const touch = window.matchMedia('(pointer: coarse), (max-width: 700px)').matches;
-      say(t(touch ? 'hintTouch' : 'hintKeys'), HINT_MS);
     }
     firstMode.current = false;
     if (mode === 'about') return;
@@ -148,7 +153,7 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
     visitHash();
     window.addEventListener('hashchange', visitHash);
     return () => window.removeEventListener('hashchange', visitHash);
-  }, [mode, world, say, t]);
+  }, [mode, world]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -196,6 +201,7 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
     sea.current?.focus({ preventScroll: true });
   }
 
+  const otherLocale = locale === 'tr' ? 'en' : 'tr';
   const counter = seen.size === PLACES.length ? t('allVisited') : t('visitedCount', { count: seen.size, total: PLACES.length });
 
   return (
@@ -212,7 +218,8 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
         }}
       />
 
-      <div hidden={mode === 'about' || listOpen}>
+      <div role="main" hidden={mode === 'about' || listOpen}>
+        {mode === 'game' && <h1 className="sr-only">{t('projects')}</h1>}
         <GameUi
           locale={locale}
           world={world}
@@ -238,14 +245,15 @@ export function WorldShell({ children }: { children: React.ReactNode }) {
         {mode === 'game' && (
           <div className={styles.listBar}>
             <Link className={styles.button} href="/">{t('about')}</Link>
-            {sceneWorks && <button className={styles.button} ref={backToMap} onClick={() => setListRequested(false)}>{t('backToMap')}</button>}
+            {sceneWorks && <button className={styles.button} ref={backToMap} data-needs-js onClick={() => setListRequested(false)}>{t('backToMap')}</button>}
+            <a className={styles.barLink} href={`/${otherLocale}/projects`} lang={otherLocale}>{t('otherLanguage')}</a>
             {!sceneWorks && <p role="status">{t(status === 'lost' ? 'sceneLost' : 'sceneFailed')}</p>}
           </div>
         )}
         {children}
       </div>
       <noscript>
-        <style>{`.${styles.listPage}[hidden]{display:block!important}`}</style>
+        <style>{`.${styles.listPage}[hidden]{display:block!important}[data-needs-js]{display:none!important}`}</style>
       </noscript>
     </div>
   );

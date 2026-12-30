@@ -52,7 +52,7 @@ export async function generateMetadata({ params: { locale } }: Props) {
       description: messages.common.tagline,
       images: [
         {
-          url: '/og-image.jpg', // Make sure this exists or generate one
+          url: '/og-image.jpg',
           width: 1200,
           height: 630,
           alt: messages.common.name,
