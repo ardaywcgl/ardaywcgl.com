@@ -1,8 +1,26 @@
-import { Project } from "@/components/project-card";
+export type Text = { tr: string; en: string };
+
+export interface Project {
+  id: string;
+  /** Adadaki etikette ve kartta görünen kısa ad */
+  shortName: Text;
+  name: Text;
+  description: Text;
+  problem: Text;
+  solution: Text;
+  outcome: Text;
+  technologies: string[];
+  githubUrl?: string;
+  demoUrl?: string;
+  category: "Backend" | "Frontend" | "Full Stack" | "AI & ML" | "Desktop & Tools" | "Mobile" | "School" | "Personal";
+  featured?: boolean;
+  learned?: Text;
+}
 
 export const projects: Project[] = [
   {
     id: "budget-tracker",
+    shortName: { tr: "BudgetTracker", en: "BudgetTracker" },
     name: {
       tr: "BudgetTracker - Full-Stack Bütçe & Finans Takip Sistemi",
       en: "BudgetTracker - Full-Stack Budget & Financial Management"
@@ -42,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     id: "smart-parking-ml",
+    shortName: { tr: "Smart Parking", en: "Smart Parking" },
     name: {
       tr: "Smart Parking - Otopark Doluluk Tahmini",
       en: "Smart Parking - Occupancy Prediction"
@@ -81,6 +100,7 @@ export const projects: Project[] = [
   },
   {
     id: "istanbul-transportation-assistant",
+    shortName: { tr: "İstanbul Ulaşım Asistanı", en: "Istanbul Transit Assistant" },
     name: {
       tr: "İstanbul Ulaşım Asistanı (ITA)",
       en: "Istanbul Transportation Assistant"
@@ -119,6 +139,7 @@ export const projects: Project[] = [
   },
   {
     id: "allgaming",
+    shortName: { tr: "AllGaming", en: "AllGaming" },
     name: {
       tr: "AllGaming - Oyun Donanımı Fiyat Karşılaştırma",
       en: "AllGaming - Gaming Hardware Price Comparison"
@@ -160,6 +181,7 @@ export const projects: Project[] = [
   },
   {
     id: "llm-chatbot",
+    shortName: { tr: "LLM Chatbot", en: "LLM Chatbot" },
     name: {
       tr: "LLM Chatbot - Gemini Masaüstü İstemcisi",
       en: "LLM Chatbot - Gemini Desktop Client"
@@ -197,6 +219,7 @@ export const projects: Project[] = [
   },
   {
     id: "opencv-face-recognition",
+    shortName: { tr: "FaceVision", en: "FaceVision" },
     name: {
       tr: "FaceVision - Yüz ve Göz Tespiti",
       en: "FaceVision - Face and Eye Detection"
@@ -234,6 +257,7 @@ export const projects: Project[] = [
   },
   {
     id: "virus-antivirus",
+    shortName: { tr: "Virüs Simülasyonu", en: "Virus Simulation" },
     name: {
       tr: "Virüs ve Antivirüs Simülasyonu",
       en: "Virus and Antivirus Simulation"
@@ -270,6 +294,7 @@ export const projects: Project[] = [
   },
   {
     id: "ml-math-image-process",
+    shortName: { tr: "Nesne Tanıma", en: "Object Recognition" },
     name: {
       tr: "Görüntüden Nesne Tanıma",
       en: "Image Object Recognition"
@@ -306,6 +331,7 @@ export const projects: Project[] = [
   },
   {
     id: "chatbot-supported-socket",
+    shortName: { tr: "Soket Sohbeti", en: "Socket Chat" },
     name: {
       tr: "Socket Tabanlı Canlı Mesajlaşma & Chatbot",
       en: "Socket-Supported Real-time Chat with Bot"
@@ -344,6 +370,7 @@ export const projects: Project[] = [
   },
   {
     id: "multiple-translate",
+    shortName: { tr: "Çoklu Dil Çeviri", en: "Multi-language Translator" },
     name: {
       tr: "Çoklu Dil Çeviri Uygulaması",
       en: "Multi-Language Translation App"
@@ -380,6 +407,7 @@ export const projects: Project[] = [
   },
   {
     id: "ardaywcgl-com",
+    shortName: { tr: "Kişisel site", en: "Personal site" },
     name: {
       tr: "ardaywcgl.com - Kişisel Portföy & Web Sitesi",
       en: "ardaywcgl.com - Personal Portfolio Website"

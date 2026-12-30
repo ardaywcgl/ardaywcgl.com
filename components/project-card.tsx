@@ -4,21 +4,7 @@ import { useState } from "react";
 import { ExternalLink, Github, ChevronDown, Sparkles, CheckCircle2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
-
-export interface Project {
-  id: string;
-  name: { tr: string; en: string };
-  description: { tr: string; en: string };
-  problem: { tr: string; en: string };
-  solution: { tr: string; en: string };
-  outcome: { tr: string; en: string };
-  technologies: string[];
-  githubUrl?: string;
-  demoUrl?: string;
-  category: "Backend" | "Frontend" | "Full Stack" | "AI & ML" | "Desktop & Tools" | "Mobile" | "School" | "Personal";
-  featured?: boolean;
-  learned?: { tr: string; en: string };
-}
+import type { Project } from "@/lib/projects";
 
 interface ProjectCardProps {
   project: Project;
