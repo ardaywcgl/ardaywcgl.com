@@ -2,6 +2,8 @@ import type { Mode } from './rules';
 
 export interface World {
   setMode(mode: Mode): void;
+  /** Liste açıkken sahne durur ve tuşları dinlemez. */
+  setPaused(on: boolean): void;
   goTo(id: string): void;
   /** Açık proje kartını kapatır; vapur yerinde kalır. */
   leaveCard(): void;
@@ -21,6 +23,7 @@ export function createHandle(): World & { attach(world: World): void } {
   let mode: Mode | null = null;
   let dusk: boolean | null = null;
   let sound: boolean | null = null;
+  let paused: boolean | null = null;
   let destination: string | null = null;
 
   return {
@@ -29,6 +32,7 @@ export function createHandle(): World & { attach(world: World): void } {
       if (mode !== null) world.setMode(mode);
       if (dusk !== null) world.setDusk(dusk);
       if (sound !== null) world.setSound(sound);
+      if (paused !== null) world.setPaused(paused);
       if (destination !== null) world.goTo(destination);
       destination = null;
     },
@@ -36,6 +40,10 @@ export function createHandle(): World & { attach(world: World): void } {
       mode = newMode;
       if (mode === 'about') destination = null;
       world?.setMode(mode);
+    },
+    setPaused(on) {
+      paused = on;
+      world?.setPaused(on);
     },
     goTo(id) {
       if (world) world.goTo(id);

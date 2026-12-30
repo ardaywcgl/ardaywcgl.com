@@ -36,11 +36,12 @@ test('akşam ve ses ayarı da saklanır, bağlandıktan sonra komutlar doğrudan
   const handle = createHandle();
   handle.setSound(true);
   handle.setDusk(true);
+  handle.setPaused(true);
   handle.setMode('game');
   handle.attach(world);
   handle.horn();
   handle.leaveCard();
-  expect(calls).toEqual(['setMode game', 'setDusk true', 'setSound true', 'horn', 'leaveCard']);
+  expect(calls).toEqual(['setMode game', 'setDusk true', 'setSound true', 'setPaused true', 'horn', 'leaveCard']);
 });
 
 test('kapatılan sahne artık komut almaz, yenisi son durumu alır', () => {
